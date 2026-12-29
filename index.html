@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cofre do Casal · Itaú 2027</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root { --laranja: #ec7000; --azul: #002a5e; --bg: #f4f6f9; --borda: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #0f172a; }
+    header { background: var(--azul); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--laranja); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,.14); color: #fff; }
+    .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 10px; font-size: 12px; }
+    .auth-box { max-width: 380px; margin: 48px auto; background: #fff; padding: 24px; border-radius: 14px; border: 1px solid var(--borda); }
+    .auth-box h2 { margin: 0 0 6px; color: var(--azul); }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
+    .tabs { display: flex; gap: 8px; padding: 12px 18px; background: #fff; border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 5; }
+    .tab-btn { border: 0; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; background: #eef2f6; color: #334155; }
+    .tab-btn.active { background: var(--laranja); color: #fff; }
+    main { max-width: 920px; margin: 18px auto 48px; padding: 0 14px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card { background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .card small { color: #64748b; display: block; }
+    .card h2 { margin: 6px 0 0; font-size: 24px; color: var(--azul); }
+    .row { display: grid; grid-template-columns: 120px 130px 1fr auto; gap: 8px; }
+    .chips { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .chip { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borda); }
+    .hidden { display: none !important; }
+    .err { color: #b91c1c; font-size: 13px; margin-top: 8px; }
+    @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Cofre Casal · Itaú</strong>
+    </div>
+    <button id="btn-logout" class="btn btn-ghost hidden">Sair</button>
+  </header>
+
+  <section id="auth-view" class="auth-box">
+    <h2>Entrar no Cofre</h2>
+    <p style="margin:0 0 16px;color:#64748b;font-size:14px;">Faça login para acessar</p>
+    <form id="form-login">
+      <div class="field"><label>E-mail</label><input id="email" type="email" required placeholder="planosfuturos@gmail.com" /></div>
+      <div class="field"><label>Senha</label><input id="password" type="password" required placeholder="••••••••" /></div>
+      <button class="btn btn-primary" style="width:100%" type="submit">Entrar</button>
+      <div id="auth-error" class="err"></div>
+    </form>
+  </section>
+
+  <div id="app-view" class="hidden">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="saldo">1. Saldo Simples</button>
+      <button class="tab-btn" data-tab="rendimentos">2. Rendimentos & Gráficos</button>
+    </nav>
+
+    <main>
+      <section id="tab-saldo" class="panel active">
+        <div class="grid">
+          <div class="card"><small>Saldo simples (aportes)</small><h2 id="k-total">R$ 0,00</h2></div>
+          <div class="card"><small>Você colocou</small><h2 id="k-p1">R$ 0,00</h2></div>
+          <div class="card"><small>Ela colocou</small><h2 id="k-p2">R$ 0,00</h2></div>
+        </div>
+
+        <div class="card">
+          <strong>Novo depósito</strong>
+          <form id="form-aporte" class="row" style="margin-top:10px;">
+            <select id="pessoa">
+              <option value="Você">Você</option>
+              <option value="Ela">Ela</option>
+            </select>
+            <input id="valor" type="number" step="0.01" min="1" placeholder="Valor (R$)" required />
+            <input id="obs" type="text" placeholder="Ex.: Pix janeiro" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+          <div class="chips">
+            <button type="button" class="chip" data-v="60">+ R$ 60</button>
+            <button type="button" class="chip" data-v="70">+ R$ 70</button>
+            <button type="button" class="chip" data-v="80">+ R$ 80</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>Histórico (excluir aqui apaga nos dois celulares)</strong>
+          <table>
+            <thead><tr><th>Data</th><th>Quem</th><th>Valor</th><th>Obs.</th><th></th></tr></thead>
+            <tbody id="tbody-aportes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-rendimentos" class="panel">
+        <div class="grid">
+          <div class="card"><small>Projeção bruta (100% CDI)</small><h2 id="r-bruto">R$ 0,00</h2></div>
+          <div class="card"><small>Rendimento bruto est.</small><h2 id="r-rend">R$ 0,00</h2></div>
+          <div class="card"><small>Líquido est. (IR 12m)</small><h2 id="r-liq">R$ 0,00</h2></div>
+        </div>
+        <div class="card">
+          <strong>Evolução estimada (100% CDI · 13,65% a.a.)</strong>
+          <canvas id="chart-evolucao" height="120"></canvas>
+        </div>
+        <div class="card">
+          <strong>Quem colocou quanto (%)</strong>
+          <canvas id="chart-pessoas" height="120"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // COLE AQUI O SEU firebaseConfig DO CONSOLE DO FIREBASE
+    const firebaseConfig = {
+      apiKey: "AIzaSyCO-vWmqfDAcldj2wdRSdKWtC34Jq9RTxM",
+      authDomain: "cofre-casal-ef68c.firebaseapp.com",
+      projectId: "cofre-casal-ef68c",
+      storageBucket: "cofre-casal-ef68c.firebasestorage.app",
+      messagingSenderId: "667161357913",
+      appId: "1:667161357913:web:f0fdfb14f09e745fd50b48"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const colRef = collection(db, "cofre_2027");
+
+    const fmt = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    let aportes = [];
+    let unsub = null;
+    let chartEvol = null, chartPess = null;
+
+    // Abas
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Atalhos de valor
+    document.querySelectorAll(".chip").forEach(c => {
+      c.addEventListener("click", () => { document.getElementById("valor").value = c.dataset.v; });
+    });
+
+    // Login / Logout
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("auth-error").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, email.value.trim(), password.value);
+      } catch {
+        document.getElementById("auth-error").textContent = "E-mail ou senha inválidos.";
+      }
+    });
+    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (unsub) { unsub(); unsub = null; }
+      if (!user) {
+        authView.classList.remove("hidden");
+        appView.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        userLabel.textContent = "Faça login para acessar";
+        return;
+      }
+      authView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      btnLogout.classList.remove("hidden");
+      userLabel.textContent = user.email;
+
+      const q = query(colRef, orderBy("criadoEm", "desc"));
+      unsub = onSnapshot(q, (snap) => {
+        aportes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      });
+    });
+
+    // Adicionar
+    formAporte.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = Number(valor.value);
+      if (!v || v <= 0) return;
+      await addDoc(colRef, {
+        pessoa: pessoa.value,
+        valor: v,
+        obs: obs.value.trim(),
+        data: new Date().toLocaleDateString("pt-BR"),
+        criadoEm: serverTimestamp()
+      });
+      valor.value = "";
+      obs.value = "";
+    });
+
+    // Excluir
+    window.excluirAporte = async (id) => {
+      await deleteDoc(doc(db, "cofre_2027", id));
+    };
+
+    function render() {
+      const total = aportes.reduce((s, a) => s + Number(a.valor || 0), 0);
+      const p1 = aportes.filter(a => a.pessoa === "Você").reduce((s, a) => s + Number(a.valor || 0), 0);
+      const p2 = aportes.filter(a => a.pessoa === "Ela").reduce((s, a) => s + Number(a.valor || 0), 0);
+
+      kTotal.textContent = fmt(total);
+      kP1.textContent = fmt(p1);
+      kP2.textContent = fmt(p2);
+
+      tbodyAportes.innerHTML = aportes.map(a => `
+        <tr>
+          <td>${a.data || ""}</td>
+          <td>${a.pessoa}</td>
+          <td>${fmt(Number(a.valor || 0))}</td>
+          <td>${a.obs || "-"}</td>
+          <td><button class="btn btn-danger" onclick="excluirAporte('${a.id}')">Excluir</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="color:#64748b">Nenhum depósito ainda.</td></tr>`;
+
+      // Simulação 100% CDI (13,65% a.a. referência)
+      const rM = Math.pow(1 + 0.1365, 1 / 12) - 1;
+      const mensal = total / 12;
+      let saldoProj = 0;
+      const serie = [];
+      for (let m = 1; m <= 12; m++) {
+        saldoProj = (saldoProj + mensal) * (1 + rM);
+        serie.push(Number(saldoProj.toFixed(2)));
+      }
+      const rendBruto = Math.max(0, saldoProj - total);
+      const liqEst = total + rendBruto * 0.8;
+
+      rBruto.textContent = fmt(saldoProj);
+      rRend.textContent = fmt(rendBruto);
+      rLiq.textContent = fmt(liqEst);
+
+      if (chartEvol) chartEvol.destroy();
+      chartEvol = new Chart(document.getElementById("chart-evolucao"), {
+        type: "line",
+        data: {
+          labels: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+          datasets: [{ label: "Projeção bruta (R$)", data: serie, borderColor: "#ec7000", tension: 0.25 }]
+        }
+      });
+
+      if (chartPess) chartPess.destroy();
+      chartPess = new Chart(document.getElementById("chart-pessoas"), {
+        type: "doughnut",
+        data: {
+          labels: ["Você", "Ela"],
+          datasets: [{ data: [p1, p2], backgroundColor: ["#002a5e", "#ec7000"] }]
+        }
+      });
+    }
+  </script>
+</body>
+</html>
