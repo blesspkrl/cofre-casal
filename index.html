@@ -2,116 +2,665 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Cofre do Casal · Itaú 2027</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
-    :root { --laranja: #ec7000; --azul: #002a5e; --bg: #f4f6f9; --borda: #e2e8f0; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #0f172a; }
-    header { background: var(--azul); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
-    .btn-primary { background: var(--laranja); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,.14); color: #fff; }
-    .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 10px; font-size: 12px; }
-    .auth-box { max-width: 380px; margin: 48px auto; background: #fff; padding: 24px; border-radius: 14px; border: 1px solid var(--borda); }
-    .auth-box h2 { margin: 0 0 6px; color: var(--azul); }
+    :root {
+      --laranja: #ec7000;
+      --laranja-hover: #d46200;
+      --azul: #002a5e;
+      --azul-escuro: #001b3d;
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --borda: #e2e8f0;
+      --texto: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
+      color: #fff;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      box-shadow: 0 6px 20px rgba(0, 42, 94, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #ff851b, var(--laranja));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(236, 112, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .brand-sep { color: rgba(255, 255, 255, 0.7); font-weight: 700; }
+    .brand-itau { color: #ff9436; font-weight: 900; }
+
+    .header-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      border: 0;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--laranja);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(236, 112, 0, 0.35);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .dot-pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff8214, var(--laranja));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(236, 112, 0, 0.28);
+    }
+    .btn-primary:hover { background: var(--laranja-hover); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .btn-soft {
+      background: #fff7ed;
+      color: var(--laranja-hover);
+      font-weight: 600;
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .auth-box {
+      max-width: 400px;
+      margin: 36px auto;
+      background: var(--card);
+      padding: 24px;
+      border-radius: 20px;
+      border: 1px solid var(--borda);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+    }
+    .auth-box h2 { margin: 0 0 6px; color: var(--azul); font-size: 22px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
-    .tabs { display: flex; gap: 8px; padding: 12px 18px; background: #fff; border-bottom: 1px solid var(--borda); position: sticky; top: 0; z-index: 5; }
-    .tab-btn { border: 0; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; background: #eef2f6; color: #334155; }
-    .tab-btn.active { background: var(--laranja); color: #fff; }
-    main { max-width: 920px; margin: 18px auto 48px; padding: 0 14px; }
+    label { font-size: 13px; font-weight: 400; color: #334155; }
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--texto);
+    }
+    input:focus { outline: none; border-color: var(--laranja); }
+
+    main {
+      max-width: 960px;
+      margin: 16px auto calc(56px + env(safe-area-inset-bottom));
+      padding: 0 14px;
+    }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .card { background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    .card small { color: #64748b; display: block; }
-    .card h2 { margin: 6px 0 0; font-size: 24px; color: var(--azul); }
-    .row { display: grid; grid-template-columns: 120px 130px 1fr auto; gap: 8px; }
-    .chips { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .chip { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borda); }
+
+    .grid-resumo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .titulo-traco {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid var(--laranja);
+      padding-left: 10px;
+      line-height: 1.2;
+    }
+    .card small { color: var(--muted); font-weight: 500; display: block; }
+    .card h2 { margin: 5px 0 0; font-size: 24px; color: var(--azul); letter-spacing: -0.02em; }
+
+    .acumulado-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .coin-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(236, 112, 0, 0.14);
+      color: var(--laranja);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .acumulado-valor { margin: 8px 0 0; font-size: 26px; color: var(--azul); letter-spacing: -0.02em; }
+    .meta-sub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+    .pessoa-lista { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .pessoa-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; }
+    .pessoa-nome { display: flex; align-items: center; gap: 8px; font-weight: 400; color: var(--texto); }
+    .valor-pietro { color: var(--azul); font-weight: 700; }
+    .valor-ana { color: var(--laranja-hover); font-weight: 700; }
+    .bolinha { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .bolinha-pietro { background: var(--azul); }
+    .bolinha-ana { background: var(--laranja); }
+
+    .meta-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .meta-titulo { font-weight: 400; color: var(--texto); }
+    .meta-resumo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .meta-valor { font-size: 20px; font-weight: 800; color: var(--azul); }
+    .meta-pct { font-size: 13px; font-weight: 700; color: var(--laranja-hover); }
+    .meta-bar-bg {
+      width: 100%;
+      height: 13px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meta-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--azul);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .meta-edit {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .meta-edit input { max-width: 170px; padding: 8px 11px; font-size: 14px; }
+
+    .pessoa-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pessoa-btn {
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pessoa-btn.active[data-pessoa="Pietro"] {
+      background: var(--azul);
+      color: #fff;
+      border-color: var(--azul);
+    }
+    .pessoa-btn.active[data-pessoa="Ana"] {
+      background: var(--laranja);
+      color: #fff;
+      border-color: var(--laranja);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      padding: 11px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--azul);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      border-color: var(--laranja);
+      background: rgba(236, 112, 0, 0.12);
+      color: var(--laranja-hover);
+    }
+
+    .valor-block { margin-bottom: 14px; }
+    .obs-hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+
+    /* Bloco azul de rendimento (estilo planilha, sem negrito nos rótulos) */
+    .rend-banner {
+      background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 42, 94, 0.18);
+    }
+    .rend-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rend-banner-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .cdi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 11px;
+      font-weight: 400;
+      color: #fff;
+    }
+    .rend-mais {
+      margin: 14px 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #facc15;
+      letter-spacing: -0.02em;
+    }
+    .rend-proj {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .rend-proj strong { font-weight: 700; color: #fff; }
+
+    /* Legenda de porcentagem embaixo do gráfico redondo */
+    .chart-wrap { max-width: 260px; margin: 12px auto 14px; }
+    .pct-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--borda);
+    }
+    .pct-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .pct-nome {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      color: var(--texto);
+    }
+    .pct-valor { font-weight: 700; color: var(--azul); }
+
+    .filter-tabs { display: inline-flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+    .filter-btn {
+      border: 0;
+      background: transparent;
+      color: #475569;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #fff;
+      color: var(--azul);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-pietro { background: rgba(0, 42, 94, 0.12); color: var(--azul); }
+    .badge-ana { background: rgba(236, 112, 0, 0.15); color: var(--laranja-hover); }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14px; min-width: 400px; }
+    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--borda); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr.aporte-row {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.12s ease;
+    }
+    tbody tr.aporte-row:hover { background: #fff7ed; }
+    tbody tr.aporte-row.confirm-armed { background: #fee2e2; }
+
     .hidden { display: none !important; }
     .err { color: #b91c1c; font-size: 13px; margin-top: 8px; word-break: break-word; }
-    @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) {
+      .header-inner { flex-wrap: wrap; }
+      .header-tabs { order: 3; width: 100%; justify-content: center; }
+      .header-tabs .tab-btn { flex: 1; text-align: center; }
+      .brand-title { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <strong>Cofre Casal · Itaú</strong>
-      <div id="user-label" style="font-size:12px;opacity:.85;">Faça login para acessar</div>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+            <path d="M16 12h5"></path>
+            <circle cx="16" cy="12" r="1.2" fill="#fff"></circle>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span>Cofre do Casal</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-itau">Itaú</span>
+        </div>
+      </div>
+
+      <nav id="header-tabs" class="header-tabs hidden" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="saldo">Saldo</button>
+        <button type="button" class="tab-btn" data-tab="dados">Dados</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="dot-pulse" title="Online"></span>
+        <button id="btn-logout" class="btn btn-ghost hidden">Sair</button>
+      </div>
     </div>
-    <button id="btn-logout" class="btn btn-ghost hidden">Sair</button>
   </header>
 
   <section id="auth-view" class="auth-box">
     <h2>Entrar no Cofre</h2>
-    <p style="margin:0 0 16px;color:#64748b;font-size:14px;">Faça login para acessar</p>
+    <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">Faça login para acessar.</p>
     <form id="form-login">
-      <div class="field"><label>E-mail</label><input id="email" type="email" required placeholder="casal@gmail.com" /></div>
-      <div class="field"><label>Senha</label><input id="password" type="password" required placeholder="••••••••" /></div>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" required placeholder="casal@gmail.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" type="password" required placeholder="••••••••" autocomplete="current-password" />
+      </div>
       <button class="btn btn-primary" style="width:100%" type="submit">Entrar</button>
       <div id="auth-error" class="err"></div>
     </form>
   </section>
 
   <div id="app-view" class="hidden">
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="saldo">Saldo</button>
-      <button class="tab-btn" data-tab="rendimentos">Rendimentos</button>
-    </nav>
-
     <main>
       <section id="tab-saldo" class="panel active">
-        <div class="grid">
-          <div class="card"><small>Saldo</small><h2 id="k-total">R$ 0,00</h2></div>
-          <div class="card"><small>Pietro colocou</small><h2 id="k-p1">R$ 0,00</h2></div>
-          <div class="card"><small>Ana colocou</small><h2 id="k-p2">R$ 0,00</h2></div>
-        </div>
+        <div class="grid-resumo">
+          <div class="card">
+            <div class="acumulado-head">
+              <small style="margin:0;">Total acumulado</small>
+              <div class="coin-badge" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0"></path>
+                  <path d="M12 6v12"></path>
+                </svg>
+              </div>
+            </div>
+            <h2 id="k-total" class="acumulado-valor">R$ 0,00</h2>
+            <div id="k-qtd" class="meta-sub">0 depósitos registrados</div>
+          </div>
 
-        <div class="card">
-          <strong>Novo depósito</strong>
-          <form id="form-aporte" class="row" style="margin-top:10px;">
-            <select id="pessoa">
-              <option value="Pietro">Pietro</option>
-              <option value="Ana">Ana</option>
-            </select>
-            <input id="valor" type="number" step="0.01" min="1" placeholder="Valor (R$)" required />
-            <input id="obs" type="text" placeholder="Ex.: Pix (mes)" />
-            <button class="btn btn-primary" type="submit">Adicionar</button>
-          </form>
-          <div class="chips">
-            <button type="button" class="chip" data-v="60">+ R$ 60</button>
-            <button type="button" class="chip" data-v="70">+ R$ 70</button>
-            <button type="button" class="chip" data-v="80">+ R$ 80</button>
+          <div class="card">
+            <small>Por pessoa</small>
+            <div class="pessoa-lista">
+              <div class="pessoa-item">
+                <span class="pessoa-nome"><span class="bolinha bolinha-pietro"></span>Pietro</span>
+                <span id="k-p1" class="valor-pietro">R$ 0,00</span>
+              </div>
+              <div class="pessoa-item">
+                <span class="pessoa-nome"><span class="bolinha bolinha-ana"></span>Ana</span>
+                <span id="k-p2" class="valor-ana">R$ 0,00</span>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <strong>Histórico</strong>
-          <table>
-            <thead><tr><th>Data</th><th>Quem</th><th>Valor</th><th>Obs.</th><th></th></tr></thead>
-            <tbody id="tbody-aportes"></tbody>
-          </table>
+          <div class="meta-head">
+            <span class="meta-titulo">Meta do casal</span>
+            <button type="button" id="btn-toggle-meta" class="btn btn-soft">Alterar meta</button>
+          </div>
+          <div class="meta-resumo">
+            <span id="meta-valor-frente" class="meta-valor">R$ 1.800,00</span>
+            <span id="meta-pct" class="meta-pct">0%</span>
+          </div>
+          <div class="meta-bar-bg">
+            <div id="meta-barra" class="meta-bar-fill"></div>
+          </div>
+          <div id="meta-falta" class="meta-sub">Faltam R$ 1.800,00 para concluir</div>
+          <div id="meta-editor" class="meta-edit hidden">
+            <input id="meta-input" type="number" step="10" min="1" placeholder="Ex.: 1800" />
+            <button type="button" id="btn-salvar-meta" class="btn btn-primary" style="padding:8px 14px;">Salvar meta</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <strong class="titulo-traco" style="font-weight:600;">Registrar novo depósito</strong>
+          </div>
+
+          <form id="form-aporte">
+            <div class="field" style="margin-bottom:8px;">
+              <label>Quem depositou</label>
+            </div>
+            <div class="pessoa-picker" role="group" aria-label="Quem depositou">
+              <button type="button" class="pessoa-btn active" data-pessoa="Pietro">
+                <span class="bolinha bolinha-pietro"></span>Pietro
+              </button>
+              <button type="button" class="pessoa-btn" data-pessoa="Ana">
+                <span class="bolinha bolinha-ana"></span>Ana
+              </button>
+            </div>
+            <input type="hidden" id="pessoa" value="Pietro" />
+
+            <div class="valor-block">
+              <div class="field" style="margin-bottom:8px;">
+                <label for="valor">Valor</label>
+              </div>
+              <div class="preset-grid" role="group" aria-label="Valores pré-definidos">
+                <button type="button" class="preset-btn" data-v="60">R$ 60</button>
+                <button type="button" class="preset-btn" data-v="70">R$ 70</button>
+                <button type="button" class="preset-btn" data-v="80">R$ 80</button>
+              </div>
+              <input id="valor" type="number" step="0.01" min="0.01" placeholder="Valor a mais (R$)" required />
+            </div>
+
+            <div class="field">
+              <label for="data-aporte">Data do depósito</label>
+              <input id="data-aporte" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="obs">Observação <span class="obs-hint">(opcional)</span></label>
+              <input id="obs" type="text" placeholder="Ex.: Pix janeiro" />
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;" type="submit">Registrar depósito</button>
+          </form>
         </div>
       </section>
 
-      <section id="tab-rendimentos" class="panel">
-        <div class="grid">
-          <div class="card"><small>Projeção bruta (100% CDI)</small><h2 id="r-bruto">R$ 0,00</h2></div>
-          <div class="card"><small>Rendimento bruto est.</small><h2 id="r-rend">R$ 0,00</h2></div>
-          <div class="card"><small>Líquido est. (IR 12m)</small><h2 id="r-liq">R$ 0,00</h2></div>
+      <section id="tab-dados" class="panel">
+        <div class="rend-banner">
+          <div class="rend-banner-top">
+            <span class="rend-banner-title">Rendimento est. (DEZ/2027)</span>
+            <span class="cdi-pill" aria-label="100% CDI">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                <polyline points="16 7 22 7 22 13"></polyline>
+              </svg>
+              100% CDI
+            </span>
+          </div>
+
+          <div id="r-rend" class="rend-mais">+ R$ 0,00</div>
+
+          <div class="rend-proj">
+            Saldo bruto projetado: <strong id="r-saldo-proj">R$ 0,00</strong>
+          </div>
         </div>
+
         <div class="card">
-          <strong>Evolução estimada (100% CDI · 13,65% a.a.)</strong>
-          <canvas id="chart-evolucao" height="120"></canvas>
+          <span style="font-weight:500;">Quem depositou quanto (%)</span>
+          <div class="chart-wrap">
+            <canvas id="chart-pessoas" height="170"></canvas>
+          </div>
+          <div class="pct-lista">
+            <div class="pct-item">
+              <span class="pct-nome"><span class="bolinha bolinha-pietro"></span>Pietro</span>
+              <span id="pct-p1" class="pct-valor">0%</span>
+            </div>
+            <div class="pct-item">
+              <span class="pct-nome"><span class="bolinha bolinha-ana"></span>Ana</span>
+              <span id="pct-p2" class="pct-valor">0%</span>
+            </div>
+          </div>
         </div>
+
         <div class="card">
-          <strong>Quem colocou quanto (%)</strong>
-          <canvas id="chart-pessoas" height="120"></canvas>
+          <div class="card-top">
+            <div>
+              <span style="font-weight:500;">Históricos de depósito</span>
+              <div style="font-size:12px;color:var(--muted);">Clique/toque duas vezes em um depósito para excluir</div>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filtrar histórico">
+              <button type="button" class="filter-btn active" data-filter="Todos">Todos</button>
+              <button type="button" class="filter-btn" data-filter="Pietro">Pietro</button>
+              <button type="button" class="filter-btn" data-filter="Ana">Ana</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Quem</th>
+                  <th>Valor</th>
+                  <th>Obs.</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-aportes"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </main>
@@ -120,7 +669,10 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore, collection, addDoc, deleteDoc, doc, setDoc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCO-vWmqfDAcldj2wdRSdKWtC34Jq9RTxM",
@@ -135,33 +687,137 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const colRef = collection(db, "cofre_2027");
+    const metaDocRef = doc(db, "cofre_config", "meta_2027");
 
     const $ = (id) => document.getElementById(id);
     const authView = $("auth-view");
     const appView = $("app-view");
+    const headerTabs = $("header-tabs");
     const btnLogout = $("btn-logout");
-    const userLabel = $("user-label");
     const authError = $("auth-error");
     const formLogin = $("form-login");
     const formAporte = $("form-aporte");
     const tbodyAportes = $("tbody-aportes");
+    const dataInput = $("data-aporte");
 
     const fmt = (n) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const hojeISO = () => {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+    };
+    const isoParaBR = (iso) => {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return y && m && d ? `${d}/${m}/${y}` : iso;
+    };
+
+    dataInput.value = hojeISO();
+
     let aportes = [];
-    let unsub = null;
-    let chartEvol = null, chartPess = null;
+    let metaValor = 1800;
+    let filtroAtual = "Todos";
+    let abaAtiva = "saldo";
+    let unsubAportes = null;
+    let unsubMeta = null;
+    let chartPess = null;
+    let lastTapId = null;
+    let lastTapTime = 0;
+    const animFrames = new Map();
+
+    function animarMoeda(el, alvo, prefixo = "", duracao = 650) {
+      if (!el) return;
+      if (animFrames.has(el.id)) cancelAnimationFrame(animFrames.get(el.id));
+      const inicio = performance.now();
+      const step = (agora) => {
+        const t = Math.min(1, (agora - inicio) / duracao);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${prefixo}${fmt(alvo * eased)}`;
+        if (t < 1) {
+          animFrames.set(el.id, requestAnimationFrame(step));
+        } else {
+          el.textContent = `${prefixo}${fmt(alvo)}`;
+          animFrames.delete(el.id);
+        }
+      };
+      animFrames.set(el.id, requestAnimationFrame(step));
+    }
+
+    function animarPct(el, alvo, duracao = 650) {
+      if (!el) return;
+      if (animFrames.has(el.id)) cancelAnimationFrame(animFrames.get(el.id));
+      const inicio = performance.now();
+      const step = (agora) => {
+        const t = Math.min(1, (agora - inicio) / duracao);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = `${(alvo * eased).toFixed(0)}%`;
+        if (t < 1) {
+          animFrames.set(el.id, requestAnimationFrame(step));
+        } else {
+          el.textContent = `${alvo.toFixed(0)}%`;
+          animFrames.delete(el.id);
+        }
+      };
+      animFrames.set(el.id, requestAnimationFrame(step));
+    }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        abaAtiva = btn.dataset.tab;
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
-        $("tab-" + btn.dataset.tab).classList.add("active");
+        $("tab-" + abaAtiva).classList.add("active");
+        render(true);
       });
     });
 
-    document.querySelectorAll(".chip").forEach(c => {
-      c.addEventListener("click", () => { $("valor").value = c.dataset.v; });
+    document.querySelectorAll(".pessoa-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pessoa-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        $("pessoa").value = btn.dataset.pessoa;
+      });
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        $("valor").value = btn.dataset.v;
+      });
+    });
+
+    $("valor").addEventListener("input", () => {
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.v === $("valor").value);
+      });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filtroAtual = btn.dataset.filter;
+        renderTabela();
+      });
+    });
+
+    $("btn-toggle-meta").addEventListener("click", () => {
+      $("meta-editor").classList.toggle("hidden");
+      $("meta-input").value = metaValor;
+      $("meta-input").focus();
+    });
+
+    $("btn-salvar-meta").addEventListener("click", async () => {
+      const novaMeta = Number($("meta-input").value);
+      if (!novaMeta || novaMeta <= 0) return;
+      try {
+        await setDoc(metaDocRef, { valor: novaMeta }, { merge: true });
+        $("meta-editor").classList.add("hidden");
+      } catch (err) {
+        alert(`Erro ao salvar meta: ${err.code || err.message}`);
+      }
     });
 
     formLogin.addEventListener("submit", async (e) => {
@@ -171,7 +827,6 @@
         await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
         authError.textContent = "";
       } catch (err) {
-        console.error("Erro Firebase Auth:", err);
         authError.textContent = `Falha no login: ${err.code || err.message}`;
       }
     });
@@ -179,113 +834,182 @@
     btnLogout.addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, (user) => {
-      if (unsub) { unsub(); unsub = null; }
+      if (unsubAportes) { unsubAportes(); unsubAportes = null; }
+      if (unsubMeta) { unsubMeta(); unsubMeta = null; }
       if (!user) {
         authView.classList.remove("hidden");
         appView.classList.add("hidden");
+        headerTabs.classList.add("hidden");
         btnLogout.classList.add("hidden");
-        userLabel.textContent = "Faça login para acessar";
         return;
       }
       authView.classList.add("hidden");
       appView.classList.remove("hidden");
+      headerTabs.classList.remove("hidden");
       btnLogout.classList.remove("hidden");
-      userLabel.textContent = user.email || "Conectado";
 
       const q = query(colRef, orderBy("criadoEm", "desc"));
-      unsub = onSnapshot(
-        q,
-        (snap) => {
-          aportes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          render();
-        },
-        (err) => {
-          console.error("Erro Firestore:", err);
-          tbodyAportes.innerHTML = `<tr><td colspan="5" class="err">Erro ao ler dados: ${err.code || err.message}</td></tr>`;
+      unsubAportes = onSnapshot(q, (snap) => {
+        aportes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render(true);
+      });
+
+      unsubMeta = onSnapshot(metaDocRef, (snap) => {
+        if (snap.exists() && Number(snap.data().valor) > 0) {
+          metaValor = Number(snap.data().valor);
+          renderMeta(true);
         }
-      );
+      });
     });
 
     formAporte.addEventListener("submit", async (e) => {
       e.preventDefault();
       const v = Number($("valor").value);
+      const iso = dataInput.value || hojeISO();
       if (!v || v <= 0) return;
       try {
         await addDoc(colRef, {
           pessoa: $("pessoa").value,
           valor: v,
           obs: $("obs").value.trim(),
-          data: new Date().toLocaleDateString("pt-BR"),
+          dataISO: iso,
+          data: isoParaBR(iso),
           criadoEm: serverTimestamp()
         });
         $("valor").value = "";
         $("obs").value = "";
+        dataInput.value = hojeISO();
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
       } catch (err) {
-        console.error("Erro ao salvar:", err);
         alert(`Não foi possível salvar: ${err.code || err.message}`);
       }
     });
 
-    window.excluirAporte = async (id) => {
-      try {
-        await deleteDoc(doc(db, "cofre_2027", id));
-      } catch (err) {
-        console.error("Erro ao excluir:", err);
-        alert(`Não foi possível excluir: ${err.code || err.message}`);
+    async function excluirPorDuploClique(id, rowEl) {
+      const agora = Date.now();
+      if (lastTapId === id && agora - lastTapTime < 450) {
+        lastTapId = null;
+        lastTapTime = 0;
+        try {
+          await deleteDoc(doc(db, "cofre_2027", id));
+        } catch (err) {
+          alert(`Não foi possível excluir: ${err.code || err.message}`);
+        }
+      } else {
+        lastTapId = id;
+        lastTapTime = agora;
+        document.querySelectorAll("tr.confirm-armed").forEach(tr => tr.classList.remove("confirm-armed"));
+        rowEl.classList.add("confirm-armed");
+        setTimeout(() => rowEl.classList.remove("confirm-armed"), 450);
       }
-    };
+    }
 
-    function render() {
+    function renderMeta(animar = false) {
+      const total = aportes.reduce((s, a) => s + Number(a.valor || 0), 0);
+      const pct = Math.min(100, Math.max(0, (total / metaValor) * 100));
+      const falta = Math.max(0, metaValor - total);
+      $("meta-valor-frente").textContent = fmt(metaValor);
+      if (animar) {
+        $("meta-barra").style.width = "0%";
+        requestAnimationFrame(() => { $("meta-barra").style.width = `${pct.toFixed(1)}%`; });
+        animarPct($("meta-pct"), pct);
+      } else {
+        $("meta-barra").style.width = `${pct.toFixed(1)}%`;
+        $("meta-pct").textContent = `${pct.toFixed(0)}%`;
+      }
+      $("meta-falta").textContent = falta === 0
+        ? "Meta concluída!"
+        : `Faltam ${fmt(falta)} para concluir`;
+    }
+
+    function renderTabela() {
+      const filtrados = filtroAtual === "Todos"
+        ? aportes
+        : aportes.filter(a => a.pessoa === filtroAtual);
+
+      tbodyAportes.innerHTML = filtrados.map(a => {
+        const badgeClass = a.pessoa === "Ana" ? "badge-ana" : "badge-pietro";
+        const dataTexto = a.dataISO ? isoParaBR(a.dataISO) : (a.data || "");
+        return `
+          <tr class="aporte-row" data-id="${a.id}">
+            <td>${dataTexto}</td>
+            <td><span class="badge ${badgeClass}">${a.pessoa || "-"}</span></td>
+            <td><strong>${fmt(Number(a.valor || 0))}</strong></td>
+            <td>${a.obs || "-"}</td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="4" style="color:var(--muted);">Nenhum depósito nesse filtro.</td></tr>`;
+
+      tbodyAportes.querySelectorAll("tr.aporte-row").forEach(tr => {
+        tr.addEventListener("click", () => excluirPorDuploClique(tr.dataset.id, tr));
+      });
+    }
+
+    function mesesAteDez2027() {
+      const agora = new Date();
+      const meses = (2027 - agora.getFullYear()) * 12 + (11 - agora.getMonth());
+      return Math.max(1, meses);
+    }
+
+    function render(animar = false) {
       const total = aportes.reduce((s, a) => s + Number(a.valor || 0), 0);
       const p1 = aportes.filter(a => a.pessoa === "Pietro").reduce((s, a) => s + Number(a.valor || 0), 0);
       const p2 = aportes.filter(a => a.pessoa === "Ana").reduce((s, a) => s + Number(a.valor || 0), 0);
+      const qtd = aportes.length;
 
-      $("k-total").textContent = fmt(total);
-      $("k-p1").textContent = fmt(p1);
-      $("k-p2").textContent = fmt(p2);
+      $("k-qtd").textContent = `${qtd} ${qtd === 1 ? "depósito registrado" : "depósitos registrados"}`;
 
-      tbodyAportes.innerHTML = aportes.map(a => `
-        <tr>
-          <td>${a.data || ""}</td>
-          <td>${a.pessoa || "-"}</td>
-          <td>${fmt(Number(a.valor || 0))}</td>
-          <td>${a.obs || "-"}</td>
-          <td><button class="btn btn-danger" onclick="excluirAporte('${a.id}')">Excluir</button></td>
-        </tr>
-      `).join("") || `<tr><td colspan="5" style="color:#64748b">Nenhum depósito ainda.</td></tr>`;
+      const pct1 = total > 0 ? (p1 / total) * 100 : 0;
+      const pct2 = total > 0 ? (p2 / total) * 100 : 0;
 
-      const rM = Math.pow(1 + 0.1365, 1 / 12) - 1;
-      const mensal = total / 12;
-      let saldoProj = 0;
-      const serie = [];
-      for (let m = 1; m <= 12; m++) {
-        saldoProj = (saldoProj + mensal) * (1 + rM);
-        serie.push(Number(saldoProj.toFixed(2)));
+      const nMeses = mesesAteDez2027();
+      const taxaMensal = Math.pow(1 + 0.1365, 1 / 12) - 1;
+      const saldoProjetado = total * Math.pow(1 + taxaMensal, nMeses);
+      const rendimentoBruto = Math.max(0, saldoProjetado - total);
+
+      if (abaAtiva === "saldo") {
+        if (animar) {
+          animarMoeda($("k-total"), total);
+          animarMoeda($("k-p1"), p1);
+          animarMoeda($("k-p2"), p2);
+        } else {
+          $("k-total").textContent = fmt(total);
+          $("k-p1").textContent = fmt(p1);
+          $("k-p2").textContent = fmt(p2);
+        }
+        renderMeta(animar);
+      } else {
+        if (animar) {
+          animarMoeda($("r-rend"), rendimentoBruto, "+ ");
+          animarMoeda($("r-saldo-proj"), saldoProjetado);
+          animarPct($("pct-p1"), pct1);
+          animarPct($("pct-p2"), pct2);
+        } else {
+          $("r-rend").textContent = `+ ${fmt(rendimentoBruto)}`;
+          $("r-saldo-proj").textContent = fmt(saldoProjetado);
+          $("pct-p1").textContent = `${pct1.toFixed(0)}%`;
+          $("pct-p2").textContent = `${pct2.toFixed(0)}%`;
+        }
+        renderTabela();
+
+        if (chartPess) chartPess.destroy();
+        chartPess = new Chart($("chart-pessoas"), {
+          type: "doughnut",
+          data: {
+            labels: ["Pietro", "Ana"],
+            datasets: [{
+              data: [p1, p2],
+              backgroundColor: ["#002a5e", "#ec7000"]
+            }]
+          },
+          options: {
+            animation: { duration: animar ? 750 : 0 },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
       }
-      const rendBruto = Math.max(0, saldoProj - total);
-      const liqEst = total + rendBruto * 0.8;
-
-      $("r-bruto").textContent = fmt(saldoProj);
-      $("r-rend").textContent = fmt(rendBruto);
-      $("r-liq").textContent = fmt(liqEst);
-
-      if (chartEvol) chartEvol.destroy();
-      chartEvol = new Chart($("chart-evolucao"), {
-        type: "line",
-        data: {
-          labels: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
-          datasets: [{ label: "Projeção bruta (R$)", data: serie, borderColor: "#ec7000", tension: 0.25 }]
-        }
-      });
-
-      if (chartPess) chartPess.destroy();
-      chartPess = new Chart($("chart-pessoas"), {
-        type: "doughnut",
-        data: {
-          labels: ["Pietro", "Ana"],
-          datasets: [{ data: [p1, p2], backgroundColor: ["#002a5e", "#ec7000"] }]
-        }
-      });
     }
   </script>
 </body>
