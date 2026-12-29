@@ -51,7 +51,7 @@
     <h2>Entrar no Cofre</h2>
     <p style="margin:0 0 16px;color:#64748b;font-size:14px;">Faça login para acessar</p>
     <form id="form-login">
-      <div class="field"><label>E-mail</label><input id="email" type="email" required placeholder="planosfuturos@gmail.com" /></div>
+      <div class="field"><label>E-mail</label><input id="email" type="email" required placeholder="casal@gmail.com" /></div>
       <div class="field"><label>Senha</label><input id="password" type="password" required placeholder="••••••••" /></div>
       <button class="btn btn-primary" style="width:100%" type="submit">Entrar</button>
       <div id="auth-error" class="err"></div>
@@ -60,27 +60,27 @@
 
   <div id="app-view" class="hidden">
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="saldo">1. Saldo Simples</button>
-      <button class="tab-btn" data-tab="rendimentos">2. Rendimentos & Gráficos</button>
+      <button class="tab-btn active" data-tab="saldo">Saldo</button>
+      <button class="tab-btn" data-tab="rendimentos">Rendimentos</button>
     </nav>
 
     <main>
       <section id="tab-saldo" class="panel active">
         <div class="grid">
-          <div class="card"><small>Saldo simples (aportes)</small><h2 id="k-total">R$ 0,00</h2></div>
-          <div class="card"><small>Você colocou</small><h2 id="k-p1">R$ 0,00</h2></div>
-          <div class="card"><small>Ela colocou</small><h2 id="k-p2">R$ 0,00</h2></div>
+          <div class="card"><small>Saldo</small><h2 id="k-total">R$ 0,00</h2></div>
+          <div class="card"><small>Pietro colocou</small><h2 id="k-p1">R$ 0,00</h2></div>
+          <div class="card"><small>Ana colocou</small><h2 id="k-p2">R$ 0,00</h2></div>
         </div>
 
         <div class="card">
           <strong>Novo depósito</strong>
           <form id="form-aporte" class="row" style="margin-top:10px;">
             <select id="pessoa">
-              <option value="Você">Você</option>
-              <option value="Ela">Ela</option>
+              <option value="Pietro">Pietro</option>
+              <option value="Ana">Ana</option>
             </select>
             <input id="valor" type="number" step="0.01" min="1" placeholder="Valor (R$)" required />
-            <input id="obs" type="text" placeholder="Ex.: Pix janeiro" />
+            <input id="obs" type="text" placeholder="Ex.: Pix (mes)" />
             <button class="btn btn-primary" type="submit">Adicionar</button>
           </form>
           <div class="chips">
@@ -91,7 +91,7 @@
         </div>
 
         <div class="card">
-          <strong>Histórico (excluir aqui apaga nos dois celulares)</strong>
+          <strong>Histórico</strong>
           <table>
             <thead><tr><th>Data</th><th>Quem</th><th>Valor</th><th>Obs.</th><th></th></tr></thead>
             <tbody id="tbody-aportes"></tbody>
@@ -151,7 +151,6 @@
     let unsub = null;
     let chartEvol = null, chartPess = null;
 
-    // Abas
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -161,12 +160,10 @@
       });
     });
 
-    // Atalhos de valor
     document.querySelectorAll(".chip").forEach(c => {
       c.addEventListener("click", () => { $("valor").value = c.dataset.v; });
     });
 
-    // Login / Logout
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
       authError.textContent = "Entrando...";
@@ -209,7 +206,6 @@
       );
     });
 
-    // Adicionar
     formAporte.addEventListener("submit", async (e) => {
       e.preventDefault();
       const v = Number($("valor").value);
@@ -230,7 +226,6 @@
       }
     });
 
-    // Excluir
     window.excluirAporte = async (id) => {
       try {
         await deleteDoc(doc(db, "cofre_2027", id));
@@ -242,8 +237,8 @@
 
     function render() {
       const total = aportes.reduce((s, a) => s + Number(a.valor || 0), 0);
-      const p1 = aportes.filter(a => a.pessoa === "Você").reduce((s, a) => s + Number(a.valor || 0), 0);
-      const p2 = aportes.filter(a => a.pessoa === "Ela").reduce((s, a) => s + Number(a.valor || 0), 0);
+      const p1 = aportes.filter(a => a.pessoa === "Pietro").reduce((s, a) => s + Number(a.valor || 0), 0);
+      const p2 = aportes.filter(a => a.pessoa === "Ana").reduce((s, a) => s + Number(a.valor || 0), 0);
 
       $("k-total").textContent = fmt(total);
       $("k-p1").textContent = fmt(p1);
@@ -259,7 +254,6 @@
         </tr>
       `).join("") || `<tr><td colspan="5" style="color:#64748b">Nenhum depósito ainda.</td></tr>`;
 
-      // Simulação 100% CDI (13,65% a.a. referência)
       const rM = Math.pow(1 + 0.1365, 1 / 12) - 1;
       const mensal = total / 12;
       let saldoProj = 0;
@@ -288,7 +282,7 @@
       chartPess = new Chart($("chart-pessoas"), {
         type: "doughnut",
         data: {
-          labels: ["Você", "Ela"],
+          labels: ["Pietro", "Ana"],
           datasets: [{ data: [p1, p2], backgroundColor: ["#002a5e", "#ec7000"] }]
         }
       });
