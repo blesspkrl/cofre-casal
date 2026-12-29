@@ -11,19 +11,23 @@
     :root {
       --laranja: #ec7000;
       --laranja-hover: #d46200;
-      --laranja-light: rgba(236, 112, 0, 0.12);
+      --laranja-light: rgba(236, 112, 0, 0.13);
       --azul: #002a5e;
-      --azul-escuro: #001b3d;
-      --bg: #f2f2f7;           /* iOS System Grouped Background */
-      --card: #ffffff;         /* iOS Secondary System Grouped Background */
-      --borda: rgba(60, 60, 67, 0.12);
-      --separator: rgba(60, 60, 67, 0.16);
+      --azul-mid: #003d8a;
+      --azul-escuro: #001836;
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --separator: rgba(60, 60, 67, 0.14);
       --texto: #000000;
-      --label-sec: #6c6c70;    /* iOS Secondary Label */
+      --label-sec: rgba(60, 60, 67, 0.68);
+      --label-ter: rgba(60, 60, 67, 0.44);
       --fill: rgba(120, 120, 128, 0.12);
-      --fill-strong: rgba(120, 120, 128, 0.18);
-      --radius-card: 16px;
+      --fill-sec: rgba(120, 120, 128, 0.18);
+      --green: #34c759;
+      --red: #ff3b30;
+      --radius-card: 18px;
       --radius-btn: 14px;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.035), 0 8px 24px rgba(0, 0, 0, 0.025);
     }
 
     * {
@@ -31,22 +35,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--texto);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Navigation Bar estilo iOS (translúcida / frosted glass) */
+    /* iOS Navigation Bar */
     header {
-      background: rgba(242, 242, 247, 0.86);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(242, 242, 247, 0.78);
+      backdrop-filter: saturate(200%) blur(24px);
+      -webkit-backdrop-filter: saturate(200%) blur(24px);
       border-bottom: 0.5px solid var(--separator);
-      padding: calc(18px + env(safe-area-inset-top)) 18px 18px;
+      padding: calc(14px + env(safe-area-inset-top)) 18px 14px;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -57,36 +62,36 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
       min-width: 0;
     }
     .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: linear-gradient(145deg, #ff8a1f, var(--laranja));
+      width: 44px;
+      height: 44px;
+      border-radius: 12.5px;
+      background: linear-gradient(155deg, #ff9633 0%, var(--laranja) 58%, #cc5a00 100%);
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(236, 112, 0, 0.30);
+      box-shadow:
+        0 6px 16px rgba(236, 112, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
       flex-shrink: 0;
     }
     .brand-text {
       display: flex;
       flex-direction: column;
-      justify-content: center;
       min-width: 0;
-      line-height: 1.18;
+      line-height: 1.15;
     }
     .brand-title {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.032em;
       color: var(--texto);
       display: flex;
       align-items: center;
@@ -94,20 +99,58 @@
       white-space: nowrap;
     }
     .brand-subtitle {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--label-sec);
       letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 3px;
+      margin-top: 2px;
     }
-    .brand-sep { color: var(--label-sec); font-weight: 400; }
     .brand-itau { color: var(--laranja); font-weight: 800; }
-    .brand-dot { color: var(--label-sec); font-weight: 800; }
+    .brand-dot {
+      color: var(--laranja);
+      font-weight: 900;
+      font-size: 1.25em;
+      line-height: 1;
+      transform: translateY(-1px);
+      display: inline-block;
+    }
 
-    /* Bottom Tab Bar flutuante em pílula com efeito vidro (Liquid Glass / iOS) */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(52, 199, 89, 0.12);
+      color: #1f8b3b;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(52, 199, 89, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
+    }
+
+    /* Floating Glass Tab Bar (iOS 26 / Liquid Glass inspired) */
     .bottom-tabbar {
       position: fixed;
       left: 0;
@@ -122,128 +165,106 @@
     .bottom-tabbar-inner {
       pointer-events: auto;
       width: 100%;
-      max-width: 280px;
+      max-width: 276px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 6px;
+      gap: 4px;
+      padding: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(26px) saturate(210%);
+      -webkit-backdrop-filter: blur(26px) saturate(210%);
+      border: 0.75px solid rgba(255, 255, 255, 0.85);
       box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.12),
-        0 2px 6px rgba(0, 0, 0, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        0 14px 34px rgba(0, 0, 0, 0.14),
+        0 2px 8px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
     .tab-btn {
       border: 0;
       background: transparent;
-      color: #48484a;
+      color: var(--label-sec);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 7px 14px;
+      gap: 2.5px;
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: -0.01em;
-      transition: background 0.2s ease, color 0.18s ease, transform 0.12s ease;
+      transition: background 0.22s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.22s ease;
     }
     .tab-btn svg {
-      width: 22px;
-      height: 22px;
-      transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      width: 21px;
+      height: 21px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .tab-btn:active {
-      transform: scale(0.94);
-    }
+    .tab-btn:active { transform: scale(0.94); }
     .tab-btn.active {
       color: var(--laranja);
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.58);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
     }
-    .tab-btn.active svg {
-      transform: translateY(-0.5px);
-    }
+    .tab-btn.active svg { transform: translateY(-0.5px); }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .dot-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #34c759; /* iOS System Green */
-      box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.6);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.6); }
-      70% { box-shadow: 0 0 0 6px rgba(52, 199, 89, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
-    }
-
-    /* Botões estilo iOS */
+    /* Buttons */
     .btn {
       border: 0;
       border-radius: var(--radius-btn);
       padding: 14px 16px;
       font-weight: 600;
       font-size: 16px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       cursor: pointer;
       font-family: inherit;
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      transition: opacity 0.15s ease, transform 0.1s ease, background 0.15s ease;
     }
-    .btn:active { opacity: 0.78; transform: scale(0.985); }
+    .btn:active { opacity: 0.82; transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary {
-      background: var(--azul);
+      background: linear-gradient(180deg, #00377a 0%, var(--azul) 100%);
       color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 42, 94, 0.22);
     }
     .btn-ghost {
-      background: transparent;
+      background: var(--fill);
       color: var(--azul);
-      padding: 6px 8px;
-      font-size: 15px;
+      padding: 6px 11px;
+      font-size: 13.5px;
       font-weight: 600;
-      border-radius: 8px;
+      border-radius: 999px;
       white-space: nowrap;
     }
     .btn-soft {
       background: var(--laranja-light);
       color: var(--laranja);
       font-weight: 600;
-      padding: 6px 12px;
-      font-size: 13px;
+      padding: 5px 11px;
+      font-size: 12.5px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    /* Login Card estilo iOS */
+    /* Login Card */
     .auth-box {
-      max-width: 390px;
-      margin: 48px auto;
+      max-width: 392px;
+      margin: 44px auto;
       background: var(--card);
       padding: 28px 22px;
-      border-radius: 22px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      border: 0.5px solid rgba(0, 0, 0, 0.04);
     }
     .auth-box h2 {
       margin: 0 0 4px;
       color: var(--texto);
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
     }
 
     /* Main Container */
@@ -252,34 +273,38 @@
       margin: 16px auto calc(108px + env(safe-area-inset-bottom));
       padding: 0 16px;
     }
-    .panel { display: none; }
+    .panel { display: none; animation: panelFade 0.22s ease; }
     .panel.active { display: block; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* Seções e Rótulos estilo iOS Settings (Grouped) */
     .section-label {
       display: block;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       color: var(--label-sec);
-      margin: 0 0 7px 14px;
+      margin: 18px 0 7px 14px;
     }
 
     .grid-resumo {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    /* Cards estilo iOS Inset Grouped */
+    /* Cards */
     .card {
       background: var(--card);
       border-radius: var(--radius-card);
       padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      border: 0.5px solid rgba(0, 0, 0, 0.035);
     }
     .card-top {
       display: flex;
@@ -290,10 +315,10 @@
       flex-wrap: wrap;
     }
     .card-label {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       color: var(--label-sec);
       display: block;
     }
@@ -304,9 +329,9 @@
       align-items: center;
     }
     .coin-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       background: var(--laranja-light);
       color: var(--laranja);
       display: grid;
@@ -315,10 +340,10 @@
     }
     .acumulado-valor {
       margin: 8px 0 0;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       color: var(--texto);
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
       font-variant-numeric: tabular-nums;
     }
     .meta-sub {
@@ -327,45 +352,30 @@
       margin-top: 6px;
     }
 
-    /* Lista de Pessoas estilo iOS List Row */
+    /* List Rows */
     .pessoa-lista {
       display: flex;
       flex-direction: column;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .pessoa-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
+      padding: 12px 0;
       font-size: 16px;
     }
-    .pessoa-item + .pessoa-item {
-      border-top: 0.5px solid var(--separator);
-    }
+    .pessoa-item + .pessoa-item { border-top: 0.5px solid var(--separator); }
     .pessoa-nome {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 400;
+      font-weight: 500;
       color: var(--texto);
     }
-    .valor-pietro {
-      color: var(--azul);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .valor-ana {
-      color: var(--laranja);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .bolinha {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .valor-pietro { color: var(--azul); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .valor-ana { color: var(--laranja); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bolinha { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .bolinha-pietro { background: var(--azul); }
     .bolinha-ana { background: var(--laranja); }
 
@@ -385,15 +395,15 @@
       margin-bottom: 10px;
     }
     .meta-valor {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       color: var(--texto);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       font-variant-numeric: tabular-nums;
     }
     .meta-pct {
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--laranja);
       font-variant-numeric: tabular-nums;
     }
@@ -407,9 +417,9 @@
     .meta-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--azul);
+      background: linear-gradient(90deg, var(--azul) 0%, var(--laranja) 100%);
       border-radius: 999px;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .meta-edit {
       display: flex;
@@ -419,13 +429,9 @@
       padding-top: 12px;
       border-top: 0.5px solid var(--separator);
     }
-    .meta-edit input {
-      max-width: 170px;
-      padding: 10px 12px;
-      font-size: 16px;
-    }
+    .meta-edit input { max-width: 170px; padding: 10px 12px; font-size: 16px; }
 
-    /* Formulário estilo iOS Grouped */
+    /* Inputs */
     .field {
       display: flex;
       flex-direction: column;
@@ -433,17 +439,13 @@
       margin-bottom: 14px;
       min-width: 0;
     }
-    label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--label-sec);
-    }
+    label { font-size: 13px; font-weight: 500; color: var(--label-sec); }
     input, select {
       width: 100%;
       max-width: 100%;
       min-width: 0;
       padding: 12px 14px;
-      border: 0;
+      border: 0.5px solid rgba(60, 60, 67, 0.08);
       border-radius: 12px;
       font-size: 16px;
       background: var(--bg);
@@ -452,12 +454,9 @@
       -webkit-appearance: none;
       appearance: none;
       min-height: 46px;
+      transition: box-shadow 0.16s ease, background 0.16s ease;
     }
-    input[type="date"] {
-      display: block;
-      text-align: center;
-      line-height: 1.3;
-    }
+    input[type="date"] { display: block; text-align: center; line-height: 1.3; }
     select {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
@@ -466,22 +465,23 @@
     }
     input:focus, select:focus {
       outline: none;
-      box-shadow: 0 0 0 2px rgba(236, 112, 0, 0.35);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(236, 112, 0, 0.24);
     }
 
-    /* Segmented control de pessoa */
+    /* Segmented Control */
     .pessoa-picker {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2px;
       background: var(--fill);
       padding: 3px;
-      border-radius: 11px;
+      border-radius: 12px;
       margin-bottom: 14px;
     }
     .pessoa-btn {
       padding: 9px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 0;
       background: transparent;
       color: var(--texto);
@@ -496,12 +496,12 @@
     }
     .pessoa-btn.active {
       background: #fff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
     }
     .pessoa-btn.active[data-pessoa="Pietro"] { color: var(--azul); }
     .pessoa-btn.active[data-pessoa="Ana"] { color: var(--laranja); }
 
-    /* Atalhos de valor estilo iOS Pill */
+    /* Preset Pills */
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -510,7 +510,7 @@
     }
     .preset-btn {
       padding: 10px 8px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 0;
       background: var(--fill);
       color: var(--texto);
@@ -526,14 +526,20 @@
       box-shadow: inset 0 0 0 1.5px var(--laranja);
     }
 
-    /* Card de Rendimento estilo Apple Wallet / Cartão Itaú */
+    /* Apple Wallet / Itaú Card */
     .rend-banner {
-      background: linear-gradient(145deg, #001f45 0%, #002a5e 58%, #003a82 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(420px 180px at 92% 0%, rgba(236, 112, 0, 0.28), transparent 60%),
+        linear-gradient(145deg, var(--azul-escuro) 0%, var(--azul) 55%, var(--azul-mid) 100%);
       color: #fff;
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(0, 42, 94, 0.22);
+      border-radius: 22px;
+      padding: 22px 20px 20px;
+      margin-bottom: 14px;
+      box-shadow:
+        0 14px 32px rgba(0, 42, 94, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .rend-banner-top {
       display: flex;
@@ -542,10 +548,10 @@
       gap: 10px;
     }
     .rend-banner-title {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: rgba(255, 255, 255, 0.78);
     }
     .cdi-pill {
@@ -554,6 +560,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
+      border: 0.5px solid rgba(255, 255, 255, 0.22);
       font-size: 11px;
       font-weight: 600;
       color: #fff;
@@ -561,20 +568,55 @@
     }
     .rend-mais {
       margin: 14px 0 6px;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 700;
-      color: #ffd60a; /* iOS System Yellow */
-      letter-spacing: -0.03em;
+      color: #ffd60a;
+      letter-spacing: -0.035em;
       font-variant-numeric: tabular-nums;
     }
     .rend-proj {
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.88);
       font-variant-numeric: tabular-nums;
     }
-    .rend-proj strong { font-weight: 600; color: #fff; }
+    .rend-proj strong { font-weight: 700; color: #fff; }
+    .rend-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.18);
+    }
+    .rend-mini-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.72);
+      display: block;
+    }
+    .rend-mini-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rend-footer-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.38;
+    }
+    .sync-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .sync-box input { padding: 10px 12px; font-size: 15px; min-height: 42px; }
 
-    /* Divisão do Casal */
+    /* Chart & Breakdown */
     .chart-wrap {
       position: relative;
       max-width: 220px;
@@ -602,20 +644,9 @@
       padding-top: 10px;
       border-top: 0.5px solid var(--separator);
     }
-    .pct-nome {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 400;
-      color: var(--texto);
-    }
-    .pct-valor {
-      font-weight: 600;
-      color: var(--texto);
-      font-variant-numeric: tabular-nums;
-    }
+    .pct-nome { display: flex; align-items: center; gap: 9px; font-weight: 500; color: var(--texto); }
+    .pct-valor { font-weight: 600; color: var(--texto); font-variant-numeric: tabular-nums; }
 
-    /* Segmented Filter do Histórico */
     .filter-tabs {
       display: inline-flex;
       gap: 2px;
@@ -639,7 +670,6 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
-    /* Badges estilo iOS Tag */
     .badge {
       display: inline-block;
       padding: 3px 8px;
@@ -650,7 +680,6 @@
     .badge-pietro { background: rgba(0, 42, 94, 0.1); color: var(--azul); }
     .badge-ana { background: var(--laranja-light); color: var(--laranja); }
 
-    /* Tabela compacta para iPhone */
     .table-wrap { width: 100%; overflow-x: hidden; }
     table {
       width: 100%;
@@ -685,15 +714,46 @@
     tbody tr.aporte-row:active { background: var(--fill); }
     tbody tr.aporte-row.confirm-armed { background: rgba(255, 59, 48, 0.12); }
 
+    /* Non-blocking iOS Toast */
+    .ios-toast {
+      position: fixed;
+      top: calc(76px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(28, 28, 30, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      max-width: calc(100% - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ios-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .hidden { display: none !important; }
-    .err { color: #ff3b30; font-size: 13px; margin-top: 10px; }
+    .err { color: var(--red); font-size: 13px; margin-top: 10px; }
 
     @media (max-width: 600px) {
-      .header-inner { flex-wrap: nowrap; gap: 10px; }
+      .header-inner { gap: 10px; }
       .brand { gap: 11px; }
-      .brand-icon { width: 42px; height: 42px; border-radius: 12px; }
-      .brand-title { font-size: 19px; }
+      .brand-icon { width: 40px; height: 40px; border-radius: 12px; }
+      .brand-title { font-size: 18.5px; }
       .brand-subtitle { font-size: 12px; }
+      .live-pill span:last-child { display: none; }
+      .live-pill { padding: 7px; }
     }
   </style>
 </head>
@@ -711,18 +771,21 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>Cofre do Casal</span>
-            <span class="brand-itau">• Itaú</span>
+            <span class="brand-dot" aria-hidden="true">•</span>
+            <span class="brand-itau">Itaú</span>
           </div>
           <div class="brand-subtitle">Planejamento para nosso futuro</div>
         </div>
       </div>
 
       <div class="header-actions">
-        <span class="dot-pulse" title="Online"></span>
+        <span class="live-pill" title="Sincronizado"><span class="dot-pulse"></span><span>Ao vivo</span></span>
         <button id="btn-logout" class="btn btn-ghost hidden">Sair</button>
       </div>
     </div>
   </header>
+
+  <div id="ios-toast" class="ios-toast" role="status" aria-live="polite"></div>
 
   <section id="auth-view" class="auth-box">
     <h2>Entrar no Cofre</h2>
@@ -853,12 +916,41 @@
       <section id="tab-dados" class="panel">
         <div class="rend-banner">
           <div class="rend-banner-top">
-            <span class="rend-banner-title">Rendimento Est. (Dez/27)</span>
-            <span class="cdi-pill">100% CDI</span>
+            <span class="rend-banner-title">Rendimento Acumulado (Hoje)</span>
+            <span id="r-cdi-pill" class="cdi-pill">100% CDI · 13,65% a.a.</span>
           </div>
           <div id="r-rend" class="rend-mais">+ R$ 0,00</div>
           <div class="rend-proj">
-            Saldo bruto proj.: <strong id="r-saldo-proj">R$ 0,00</strong>
+            Total líquido estimado: <strong id="r-liquido-proj">R$ 0,00</strong>
+          </div>
+          <div class="rend-subgrid">
+            <div>
+              <span class="rend-mini-label">Saldo bruto hoje</span>
+              <div id="r-saldo-proj" class="rend-mini-val">R$ 0,00</div>
+            </div>
+            <div>
+              <span class="rend-mini-label">IR est. (regressivo)</span>
+              <div id="r-ir-est" class="rend-mini-val">- R$ 0,00</div>
+            </div>
+          </div>
+          <div id="r-rend-nota" class="rend-footer-note">
+            Atualiza por dia com juros compostos a partir da data de cada depósito (base 365 dias corridos).
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top" style="margin-bottom:4px;">
+            <div>
+              <span class="card-label">CONFERÊNCIA COM O ITAÚ</span>
+              <div id="r-ajuste-status" style="font-size:12px;color:var(--label-sec);margin-top:2px;">
+                Sem ajuste manual · usando cálculo automático
+              </div>
+            </div>
+            <button type="button" id="btn-limpar-ajuste" class="btn btn-soft hidden">Limpar</button>
+          </div>
+          <div class="sync-box">
+            <input id="ajuste-real-input" type="number" step="0.01" min="0" placeholder="Saldo real visto no app Itaú (R$)" />
+            <button type="button" id="btn-salvar-ajuste" class="btn btn-primary" style="padding:10px 14px;font-size:14px;white-space:nowrap;">Aplicar</button>
           </div>
         </div>
 
@@ -950,14 +1042,13 @@
       appId: "1:667161357913:web:f0fdfb14f09e745fd50b48"
     };
 
-    const END_OF_2027 = new Date("2027-12-31T23:59:59");
     const CDI_ANNUAL_RATE = 0.1365;
     const MESES_CURTOS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    // Não mantém o login salvo: ao fechar ou recarregar o app, pede e-mail e senha novamente
-    setPersistence(auth, inMemoryPersistence).catch((err) => {
+    // Garante sessão apenas em memória antes de iniciar o listener de autenticação
+    const persistenceReady = setPersistence(auth, inMemoryPersistence).catch((err) => {
       console.error("Erro ao definir persistência:", err);
     });
     const db = getFirestore(app);
@@ -977,6 +1068,16 @@
     const mesRefInput = $("mes-ref");
 
     const fmt = (n) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("ios-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
     const escapeHTML = (str) => String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -1013,6 +1114,7 @@
 
     let aportes = [];
     let metaValor = 1800;
+    let saldoRealItau = null; // Ajuste manual opcional para conferência com o app Itaú
     let filtroAtual = "Todos";
     let abaAtiva = "saldo";
     let unsubAportes = null;
@@ -1058,28 +1160,49 @@
       animFrames.set(el.id, requestAnimationFrame(step));
     }
 
-    function calcularRendimentoEstimado(listaAportes, totalFallback) {
-      if (!listaAportes.length) return 0;
-      let totalYield = 0;
-      let temDataValida = false;
+    function aliquotaIRRegressivo(dias) {
+      if (dias <= 180) return 0.225;
+      if (dias <= 360) return 0.20;
+      if (dias <= 720) return 0.175;
+      return 0.15;
+    }
+
+    function calcularRendimentoDiarioAteHoje(listaAportes, totalPrincipal) {
+      if (!listaAportes.length || totalPrincipal <= 0) {
+        return { brutoRend: 0, brutoTotal: 0, irEst: 0, liquidoTotal: 0, diasMedios: 0 };
+      }
+      const agora = new Date();
+      const hojeMeioDia = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate(), 12, 0, 0);
+
+      let brutoRend = 0;
+      let irEst = 0;
+      let somaDiasPond = 0;
+
       listaAportes.forEach(dep => {
         const valor = Number(dep.valor || 0);
         if (valor <= 0) return;
+
         const iso = dep.dataISO || "";
-        const depDate = iso ? new Date(`${iso}T12:00:00`) : new Date();
-        if (!Number.isNaN(depDate.getTime())) {
-          temDataValida = true;
-          const diffDays = Math.max(0, (END_OF_2027 - depDate) / (1000 * 60 * 60 * 24));
-          const years = diffDays / 365;
-          const finalValue = valor * Math.pow(1 + CDI_ANNUAL_RATE, years);
-          totalYield += (finalValue - valor);
-        }
+        const depDate = iso ? new Date(`${iso}T12:00:00`) : hojeMeioDia;
+        const dataValida = !Number.isNaN(depDate.getTime()) ? depDate : hojeMeioDia;
+
+        const diffDays = Math.max(0, Math.floor((hojeMeioDia - dataValida) / (1000 * 60 * 60 * 24)));
+        const years = diffDays / 365;
+        const montante = valor * Math.pow(1 + CDI_ANNUAL_RATE, years);
+        const rendAporte = Math.max(0, montante - valor);
+        const aliq = aliquotaIRRegressivo(diffDays);
+        const irAporte = rendAporte * aliq;
+
+        brutoRend += rendAporte;
+        irEst += irAporte;
+        somaDiasPond += diffDays * valor;
       });
-      if (!temDataValida && totalFallback > 0) {
-        const diffDays = Math.max(0, (END_OF_2027 - new Date()) / (1000 * 60 * 60 * 24));
-        totalYield = totalFallback * (Math.pow(1 + CDI_ANNUAL_RATE, diffDays / 365) - 1);
-      }
-      return Math.max(0, totalYield);
+
+      const brutoTotal = totalPrincipal + brutoRend;
+      const liquidoTotal = Math.max(totalPrincipal, brutoTotal - irEst);
+      const diasMedios = Math.round(somaDiasPond / totalPrincipal);
+
+      return { brutoRend, brutoTotal, irEst, liquidoTotal, diasMedios };
     }
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -1132,32 +1255,116 @@
       $("meta-input").focus();
     });
 
-    $("btn-salvar-meta").addEventListener("click", async () => {
-      const novaMeta = Number($("meta-input").value);
-      if (!novaMeta || novaMeta <= 0) return;
+    const CONFIG_CACHE_KEY = "cofre_2027_config_cache";
+
+    function lerCacheConfig() {
       try {
-        await setDoc(metaDocRef, { valor: novaMeta }, { merge: true });
-        $("meta-editor").classList.add("hidden");
+        return JSON.parse(localStorage.getItem(CONFIG_CACHE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function salvarCacheConfig(patch) {
+      try {
+        const atual = lerCacheConfig();
+        localStorage.setItem(CONFIG_CACHE_KEY, JSON.stringify({ ...atual, ...patch }));
+      } catch {}
+    }
+
+    async function salvarConfigFirestore(payload) {
+      const limpo = Object.fromEntries(
+        Object.entries(payload).filter(([, v]) => v !== undefined)
+      );
+      try {
+        await setDoc(metaDocRef, limpo, { merge: true });
+        salvarCacheConfig(limpo);
+        return { synced: true };
       } catch (err) {
-        alert(`Erro ao salvar meta: ${err.code || err.message}`);
+        salvarCacheConfig(limpo);
+        return { synced: false, err };
+      }
+    }
+
+    $("btn-salvar-meta").addEventListener("click", async () => {
+      const raw = String($("meta-input").value || "").replace(",", ".");
+      const novaMeta = Number(raw);
+      if (!Number.isFinite(novaMeta) || novaMeta <= 0) {
+        alert("Digite um valor de meta maior que zero.");
+        return;
+      }
+      const btn = $("btn-salvar-meta");
+      btn.disabled = true;
+      try {
+        metaValor = novaMeta;
+        renderMeta(true);
+        $("meta-editor").classList.add("hidden");
+        const res = await salvarConfigFirestore({ valor: novaMeta });
+        if (!res.synced) {
+          showToast("Meta salva local (sem permissão na nuvem)");
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("btn-salvar-ajuste").addEventListener("click", async () => {
+      const raw = String($("ajuste-real-input").value || "").replace(",", ".");
+      const valorReal = Number(raw);
+      if (!Number.isFinite(valorReal) || valorReal <= 0) {
+        alert("Digite o saldo real exibido no app Itaú.");
+        return;
+      }
+      const btn = $("btn-salvar-ajuste");
+      btn.disabled = true;
+      try {
+        saldoRealItau = valorReal;
+        $("ajuste-real-input").value = "";
+        if (abaAtiva === "dados") render(false);
+        const res = await salvarConfigFirestore({ saldoRealItau: valorReal });
+        if (!res.synced) {
+          showToast("Saldo salvo local (sem permissão na nuvem)");
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("btn-limpar-ajuste").addEventListener("click", async () => {
+      const btn = $("btn-limpar-ajuste");
+      btn.disabled = true;
+      try {
+        saldoRealItau = null;
+        if (abaAtiva === "dados") render(false);
+        const res = await salvarConfigFirestore({ saldoRealItau: null });
+        if (!res.synced) {
+          showToast("Ajuste limpo local");
+        }
+      } finally {
+        btn.disabled = false;
       }
     });
 
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = formLogin.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
       authError.textContent = "Entrando...";
       try {
-        await setPersistence(auth, inMemoryPersistence);
+        await persistenceReady;
         await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
         authError.textContent = "";
       } catch (err) {
         authError.textContent = `Falha no login: ${err.code || err.message}`;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
 
     btnLogout.addEventListener("click", () => signOut(auth));
 
-    onAuthStateChanged(auth, (user) => {
+    persistenceReady.then(() => {
+      onAuthStateChanged(auth, (user) => {
       if (unsubAportes) { unsubAportes(); unsubAportes = null; }
       if (unsubMeta) { unsubMeta(); unsubMeta = null; }
       if (!user) {
@@ -1178,11 +1385,33 @@
         render(true);
       });
 
+      const cachedCfg = lerCacheConfig();
+      if (Number(cachedCfg.valor) > 0) metaValor = Number(cachedCfg.valor);
+      if (typeof cachedCfg.saldoRealItau === "number" && cachedCfg.saldoRealItau > 0) {
+        saldoRealItau = cachedCfg.saldoRealItau;
+      }
+      renderMeta(false);
+
       unsubMeta = onSnapshot(metaDocRef, (snap) => {
-        if (snap.exists() && Number(snap.data().valor) > 0) {
-          metaValor = Number(snap.data().valor);
-          renderMeta(true);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Number(data.valor) > 0) {
+            metaValor = Number(data.valor);
+            salvarCacheConfig({ valor: metaValor });
+            renderMeta(true);
+          }
+          if (data.saldoRealItau === null) {
+            saldoRealItau = null;
+            salvarCacheConfig({ saldoRealItau: null });
+          } else if (typeof data.saldoRealItau === "number" && Number.isFinite(data.saldoRealItau) && data.saldoRealItau > 0) {
+            saldoRealItau = data.saldoRealItau;
+            salvarCacheConfig({ saldoRealItau });
+          }
+          if (abaAtiva === "dados") render(false);
         }
+      }, (err) => {
+        console.warn("Aviso ao ler cofre_config:", err?.code || err?.message);
+      });
       });
     });
 
@@ -1284,8 +1513,11 @@
       const pct1 = hasData ? (p1 / total) * 100 : 0;
       const pct2 = hasData ? (p2 / total) * 100 : 0;
 
-      const rendimentoBruto = calcularRendimentoEstimado(aportes, total);
-      const saldoProjetado = total + rendimentoBruto;
+      const calc = calcularRendimentoDiarioAteHoje(aportes, total);
+      const temAjuste = typeof saldoRealItau === "number" && saldoRealItau > 0;
+      const saldoLiquidoExibido = temAjuste ? saldoRealItau : calc.liquidoTotal;
+      const rendimentoExibido = temAjuste ? Math.max(0, saldoRealItau - total) : calc.brutoRend;
+      const saldoBrutoExibido = temAjuste ? Math.max(calc.brutoTotal, saldoRealItau) : calc.brutoTotal;
 
       if (abaAtiva === "saldo") {
         if (animar) {
@@ -1300,16 +1532,33 @@
         renderMeta(animar);
       } else {
         if (animar) {
-          animarMoeda($("r-rend"), rendimentoBruto, "+ ");
-          animarMoeda($("r-saldo-proj"), saldoProjetado);
+          animarMoeda($("r-rend"), rendimentoExibido, "+ ");
+          animarMoeda($("r-liquido-proj"), saldoLiquidoExibido);
+          animarMoeda($("r-saldo-proj"), saldoBrutoExibido);
+          animarMoeda($("r-ir-est"), calc.irEst, "- ");
           animarPct($("pct-p1"), pct1);
           animarPct($("pct-p2"), pct2);
         } else {
-          $("r-rend").textContent = `+ ${fmt(rendimentoBruto)}`;
-          $("r-saldo-proj").textContent = fmt(saldoProjetado);
+          $("r-rend").textContent = `+ ${fmt(rendimentoExibido)}`;
+          $("r-liquido-proj").textContent = fmt(saldoLiquidoExibido);
+          $("r-saldo-proj").textContent = fmt(saldoBrutoExibido);
+          $("r-ir-est").textContent = `- ${fmt(calc.irEst)}`;
           $("pct-p1").textContent = `${pct1.toFixed(0)}%`;
           $("pct-p2").textContent = `${pct2.toFixed(0)}%`;
         }
+
+        if (temAjuste) {
+          $("r-ajuste-status").textContent = `Conferido com Itaú (${fmt(saldoRealItau)}) · diferença de ${fmt(saldoRealItau - calc.liquidoTotal)} vs. estimativa`;
+          $("btn-limpar-ajuste").classList.remove("hidden");
+        } else {
+          $("r-ajuste-status").textContent = "Sem ajuste manual · usando cálculo automático";
+          $("btn-limpar-ajuste").classList.add("hidden");
+        }
+
+        $("r-rend-nota").textContent = qtd > 0
+          ? `Prazo médio ponderado: ${calc.diasMedios} dias · IR regressivo aplicado apenas sobre o rendimento.`
+          : "Registre depósitos para acompanhar o rendimento diário e o total líquido.";
+
         renderTabela();
 
         if (chartPess) chartPess.destroy();
