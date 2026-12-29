@@ -505,7 +505,7 @@
         <div class="grid-resumo">
           <div class="card">
             <div class="acumulado-head">
-              <small style="margin:0;">Total acumulado</small>
+              <small style="margin:0;">TOTAL ACUMULADO</small>
               <div class="coin-badge" aria-hidden="true">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"></circle>
@@ -519,7 +519,7 @@
           </div>
 
           <div class="card">
-            <small>Por pessoa</small>
+            <small>POR PESSOA</small>
             <div class="pessoa-lista">
               <div class="pessoa-item">
                 <span class="pessoa-nome"><span class="bolinha bolinha-pietro"></span>Pietro</span>
@@ -535,7 +535,8 @@
 
         <div class="card">
           <div class="meta-head">
-            <span class="meta-titulo">Meta do casal</span>
+            <span class="meta-titulo">META 2027
+            </span>
             <button type="button" id="btn-toggle-meta" class="btn btn-soft">Alterar meta</button>
           </div>
           <div class="meta-resumo">
@@ -545,7 +546,7 @@
           <div class="meta-bar-bg">
             <div id="meta-barra" class="meta-bar-fill"></div>
           </div>
-          <div id="meta-falta" class="meta-sub">Faltam R$ 1.800,00 para concluir</div>
+          <div id="meta-falta" class="meta-sub">Faltam R$ 1.800,00</div>
           <div id="meta-editor" class="meta-edit hidden">
             <input id="meta-input" type="number" step="10" min="1" placeholder="Ex.: 1800" />
             <button type="button" id="btn-salvar-meta" class="btn btn-primary" style="padding:8px 14px;">Salvar meta</button>
@@ -559,7 +560,7 @@
 
           <form id="form-aporte">
             <div class="field" style="margin-bottom:8px;">
-              <label>Quem depositou</label>
+              <label>QUEM DEPOSITOU</label>
             </div>
             <div class="pessoa-picker" role="group" aria-label="Quem depositou">
               <button type="button" class="pessoa-btn active" data-pessoa="Pietro">
@@ -573,23 +574,23 @@
 
             <div class="valor-block">
               <div class="field" style="margin-bottom:8px;">
-                <label for="valor">Valor</label>
+                <label for="valor">VALOR (R$)</label>
               </div>
               <div class="preset-grid" role="group" aria-label="Valores pré-definidos">
                 <button type="button" class="preset-btn" data-v="60">R$ 60</button>
                 <button type="button" class="preset-btn" data-v="70">R$ 70</button>
                 <button type="button" class="preset-btn" data-v="80">R$ 80</button>
               </div>
-              <input id="valor" type="number" step="0.01" min="0.01" placeholder="Valor a mais (R$)" required />
+              <input id="valor" type="number" step="0.01" min="0.01" placeholder="R$ 0.00" required />
             </div>
 
             <div class="field">
-              <label for="data-aporte">Data do depósito</label>
+              <label for="data-aporte">DATA DO DEPÓSITO</label>
               <input id="data-aporte" type="date" required />
             </div>
 
             <div class="field">
-              <label for="obs">Observação <span class="obs-hint">(opcional)</span></label>
+              <label for="obs">OBSERVAÇAO <span class="obs-hint">(opcional)</span></label>
               <input id="obs" type="text" placeholder="Ex.: Pix janeiro" />
             </div>
 
@@ -601,7 +602,7 @@
       <section id="tab-dados" class="panel">
         <div class="rend-banner">
           <div class="rend-banner-top">
-            <span class="rend-banner-title">Rendimento est. (DEZ/2027)</span>
+            <span class="rend-banner-title">REDIMENTO EST. (DEZ/27)</span>
             <span class="cdi-pill" aria-label="100% CDI">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
@@ -614,7 +615,7 @@
           <div id="r-rend" class="rend-mais">+ R$ 0,00</div>
 
           <div class="rend-proj">
-            Saldo bruto projetado: <strong id="r-saldo-proj">R$ 0,00</strong>
+            Saldo bruto proj.: <strong id="r-saldo-proj">R$ 0,00</strong>
           </div>
         </div>
 
@@ -643,8 +644,8 @@
             </div>
             <div class="filter-tabs" role="tablist" aria-label="Filtrar histórico">
               <button type="button" class="filter-btn active" data-filter="Todos">Todos</button>
-              <button type="button" class="filter-btn" data-filter="Pietro">Pietro</button>
-              <button type="button" class="filter-btn" data-filter="Ana">Ana</button>
+              <button type="button" class="filter-btn" data-filter="Pietro">Só Pietro</button>
+              <button type="button" class="filter-btn" data-filter="Ana">Só Ana</button>
             </div>
           </div>
 
@@ -652,10 +653,10 @@
             <table>
               <thead>
                 <tr>
-                  <th>Data</th>
-                  <th>Quem</th>
-                  <th>Valor</th>
-                  <th>Obs.</th>
+                  <th>DATA</th>
+                  <th>QUEM</th>
+                  <th>VALOR</th>
+                  <th>OBS.</th>
                 </tr>
               </thead>
               <tbody id="tbody-aportes"></tbody>
