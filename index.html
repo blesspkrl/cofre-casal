@@ -3,206 +3,281 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Cofre do Casal · Itaú 2027</title>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --laranja: #ec7000;
       --laranja-hover: #d46200;
-      --laranja-light: #fff3e8;
+      --laranja-light: rgba(236, 112, 0, 0.12);
       --azul: #002a5e;
       --azul-escuro: #001b3d;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --borda: #e2e8f0;
-      --texto: #1e293b;
-      --muted: #64748b;
+      --bg: #f2f2f7;           /* iOS System Grouped Background */
+      --card: #ffffff;         /* iOS Secondary System Grouped Background */
+      --borda: rgba(60, 60, 67, 0.12);
+      --separator: rgba(60, 60, 67, 0.16);
+      --texto: #000000;
+      --label-sec: #6c6c70;    /* iOS Secondary Label */
+      --fill: rgba(120, 120, 128, 0.12);
+      --fill-strong: rgba(120, 120, 128, 0.18);
+      --radius-card: 16px;
+      --radius-btn: 14px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--texto);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Navigation Bar estilo iOS (translúcida / frosted glass) */
     header {
-      background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
-      color: #fff;
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-      box-shadow: 0 6px 20px rgba(0, 42, 94, 0.16);
+      background: rgba(242, 242, 247, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid var(--separator);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .header-inner {
-      max-width: 960px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
     .brand-icon {
       width: 34px;
       height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, #ff851b, var(--laranja));
+      border-radius: 9px;
+      background: linear-gradient(145deg, #ff8a1f, var(--laranja));
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 12px rgba(236, 112, 0, 0.35);
+      box-shadow: 0 2px 8px rgba(236, 112, 0, 0.25);
       flex-shrink: 0;
     }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      line-height: 1.15;
+    }
     .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      color: var(--texto);
       display: flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
     }
-    .brand-sep { color: rgba(255, 255, 255, 0.7); font-weight: 700; }
-    .brand-itau { color: #ff9436; font-weight: 900; }
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--label-sec);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .brand-sep { color: var(--label-sec); font-weight: 400; }
+    .brand-itau { color: var(--laranja); font-weight: 700; }
 
-    .header-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      flex-shrink: 0;
+    /* Bottom Tab Bar flutuante em pílula com efeito vidro (Liquid Glass / iOS) */
+    .bottom-tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .bottom-tabbar-inner {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 280px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     .tab-btn {
       border: 0;
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
       background: transparent;
-      color: rgba(255, 255, 255, 0.82);
-      white-space: nowrap;
+      color: #48484a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background 0.2s ease, color 0.18s ease, transform 0.12s ease;
+    }
+    .tab-btn svg {
+      width: 22px;
+      height: 22px;
+      transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .tab-btn:active {
+      transform: scale(0.94);
     }
     .tab-btn.active {
-      background: var(--laranja);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(236, 112, 0, 0.35);
+      color: var(--laranja);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.58);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .tab-btn.active svg {
+      transform: translateY(-0.5px);
     }
 
-    .header-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
-    .dot-pulse {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-      animation: pulse 1.8s infinite;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-shrink: 0;
     }
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34c759; /* iOS System Green */
+      box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.6);
+      animation: pulse 2s infinite;
+    }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); }
-      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.6); }
+      70% { box-shadow: 0 0 0 6px rgba(52, 199, 89, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
     }
 
+    /* Botões estilo iOS */
     .btn {
       border: 0;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-weight: 700;
-      font-size: 14px;
+      border-radius: var(--radius-btn);
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
       cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
+    .btn:active { opacity: 0.78; transform: scale(0.985); }
     .btn-primary {
-      background: linear-gradient(135deg, #ff8214, var(--laranja));
+      background: var(--azul);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(236, 112, 0, 0.28);
     }
-    .btn-primary:hover { background: var(--laranja-hover); }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 6px 11px;
-      font-size: 12px;
-      border-radius: 9px;
-      white-space: nowrap;
+      background: transparent;
+      color: var(--azul);
+      padding: 6px 8px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 8px;
     }
     .btn-soft {
-      background: #fff7ed;
-      color: var(--laranja-hover);
+      background: var(--laranja-light);
+      color: var(--laranja);
       font-weight: 600;
-      padding: 7px 11px;
-      font-size: 12px;
-      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
+    /* Login Card estilo iOS */
     .auth-box {
-      max-width: 400px;
-      margin: 36px auto;
+      max-width: 390px;
+      margin: 48px auto;
       background: var(--card);
-      padding: 24px;
-      border-radius: 20px;
-      border: 1px solid var(--borda);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+      padding: 28px 22px;
+      border-radius: 22px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
     }
-    .auth-box h2 { margin: 0 0 6px; color: var(--azul); font-size: 22px; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; min-width: 0; }
-    label { font-size: 13px; font-weight: 400; color: #334155; }
-    input {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      padding: 11px 13px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 16px;
-      background: #fff;
+    .auth-box h2 {
+      margin: 0 0 4px;
       color: var(--texto);
-      font-family: 'Inter', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
     }
-    input[type="date"] {
-      -webkit-appearance: none;
-      appearance: none;
-      display: block;
-      text-align: center;
-      line-height: 1.3;
-      min-height: 46px;
-    }
-    input:focus { outline: none; border-color: var(--laranja); }
 
+    /* Main Container */
     main {
-      max-width: 960px;
-      margin: 16px auto calc(56px + env(safe-area-inset-bottom));
-      padding: 0 14px;
+      max-width: 720px;
+      margin: 16px auto calc(108px + env(safe-area-inset-bottom));
+      padding: 0 16px;
     }
     .panel { display: none; }
     .panel.active { display: block; }
 
+    /* Seções e Rótulos estilo iOS Settings (Grouped) */
+    .section-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--label-sec);
+      margin: 0 0 7px 14px;
+    }
+
     .grid-resumo {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
+
+    /* Cards estilo iOS Inset Grouped */
     .card {
       background: var(--card);
-      border: 1px solid var(--borda);
-      border-radius: 18px;
+      border-radius: var(--radius-card);
       padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
     .card-top {
       display: flex;
@@ -212,53 +287,94 @@
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
-    .titulo-traco {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      border-left: 4px solid var(--laranja);
-      padding-left: 10px;
-      line-height: 1.2;
+    .card-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--label-sec);
+      display: block;
     }
-    .card small { color: var(--muted); font-weight: 500; display: block; }
-    .card h2 { margin: 5px 0 0; font-size: 24px; color: var(--azul); letter-spacing: -0.02em; }
 
     .acumulado-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
     }
     .coin-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(236, 112, 0, 0.14);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--laranja-light);
       color: var(--laranja);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .acumulado-valor { margin: 8px 0 0; font-size: 26px; color: var(--azul); letter-spacing: -0.02em; }
-    .meta-sub { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .acumulado-valor {
+      margin: 8px 0 0;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--texto);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-sub {
+      font-size: 13px;
+      color: var(--label-sec);
+      margin-top: 6px;
+    }
 
-    .pessoa-lista { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-    .pessoa-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; }
-    .pessoa-nome { display: flex; align-items: center; gap: 8px; font-weight: 400; color: var(--texto); }
-    .valor-pietro { color: var(--azul); font-weight: 700; }
-    .valor-ana { color: var(--laranja-hover); font-weight: 700; }
-    .bolinha { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    /* Lista de Pessoas estilo iOS List Row */
+    .pessoa-lista {
+      display: flex;
+      flex-direction: column;
+      margin-top: 6px;
+    }
+    .pessoa-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 16px;
+    }
+    .pessoa-item + .pessoa-item {
+      border-top: 0.5px solid var(--separator);
+    }
+    .pessoa-nome {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 400;
+      color: var(--texto);
+    }
+    .valor-pietro {
+      color: var(--azul);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .valor-ana {
+      color: var(--laranja);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .bolinha {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
     .bolinha-pietro { background: var(--azul); }
     .bolinha-ana { background: var(--laranja); }
 
+    /* Meta 2027 */
     .meta-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .meta-titulo { font-weight: 400; color: var(--texto); }
     .meta-resumo {
       display: flex;
       justify-content: space-between;
@@ -266,12 +382,23 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-    .meta-valor { font-size: 20px; font-weight: 800; color: var(--azul); }
-    .meta-pct { font-size: 13px; font-weight: 700; color: var(--laranja-hover); }
+    .meta-valor {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--texto);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-pct {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--laranja);
+      font-variant-numeric: tabular-nums;
+    }
     .meta-bar-bg {
       width: 100%;
-      height: 13px;
-      background: #e2e8f0;
+      height: 8px;
+      background: var(--fill);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -280,51 +407,99 @@
       width: 0%;
       background: var(--azul);
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .meta-edit {
       display: flex;
       gap: 8px;
       align-items: center;
       margin-top: 12px;
-      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--separator);
     }
-    .meta-edit input { max-width: 170px; padding: 8px 11px; font-size: 14px; }
+    .meta-edit input {
+      max-width: 170px;
+      padding: 10px 12px;
+      font-size: 16px;
+    }
 
+    /* Formulário estilo iOS Grouped */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label-sec);
+    }
+    input, select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--texto);
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 46px;
+    }
+    input[type="date"] {
+      display: block;
+      text-align: center;
+      line-height: 1.3;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(236, 112, 0, 0.35);
+    }
+
+    /* Segmented control de pessoa */
     .pessoa-picker {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 2px;
+      background: var(--fill);
+      padding: 3px;
+      border-radius: 11px;
       margin-bottom: 14px;
     }
     .pessoa-btn {
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
-      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--texto);
+      font-weight: 600;
       font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
+      transition: all 0.18s ease;
     }
-    .pessoa-btn.active[data-pessoa="Pietro"] {
-      background: var(--azul);
-      color: #fff;
-      border-color: var(--azul);
-    }
-    .pessoa-btn.active[data-pessoa="Ana"] {
-      background: var(--laranja);
-      color: #fff;
-      border-color: var(--laranja);
-    }
-    .pessoa-btn.active .bolinha {
+    .pessoa-btn.active {
       background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
+    .pessoa-btn.active[data-pessoa="Pietro"] { color: var(--azul); }
+    .pessoa-btn.active[data-pessoa="Ana"] { color: var(--laranja); }
 
+    /* Atalhos de valor estilo iOS Pill */
     .preset-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -332,90 +507,76 @@
       margin-bottom: 10px;
     }
     .preset-btn {
-      padding: 11px 10px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--azul);
-      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 0;
+      background: var(--fill);
+      color: var(--texto);
+      font-weight: 600;
       font-size: 14px;
       cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.15s ease;
     }
     .preset-btn.active {
-      border-color: var(--laranja);
-      background: rgba(236, 112, 0, 0.12);
-      color: var(--laranja-hover);
+      background: var(--laranja-light);
+      color: var(--laranja);
+      box-shadow: inset 0 0 0 1.5px var(--laranja);
     }
 
-    .valor-block { margin-bottom: 14px; }
-    .obs-hint { font-weight: 400; color: var(--muted); font-size: 12px; }
-
-    /* Bloco azul de rendimento (baseado no layout de referência) */
+    /* Card de Rendimento estilo Apple Wallet / Cartão Itaú */
     .rend-banner {
-      background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
+      background: linear-gradient(145deg, #001f45 0%, #002a5e 58%, #003a82 100%);
       color: #fff;
       border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 42, 94, 0.18);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 42, 94, 0.22);
     }
     .rend-banner-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
     .rend-banner-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.78);
     }
     .cdi-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.16);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: #fff;
+      backdrop-filter: blur(8px);
     }
     .rend-mais {
       margin: 14px 0 6px;
-      font-size: 30px;
-      font-weight: 800;
-      color: #fde047;
-      letter-spacing: -0.02em;
+      font-size: 34px;
+      font-weight: 700;
+      color: #ffd60a; /* iOS System Yellow */
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
     }
     .rend-proj {
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.88);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      font-variant-numeric: tabular-nums;
     }
-    .rend-proj strong { font-weight: 700; color: #fff; }
+    .rend-proj strong { font-weight: 600; color: #fff; }
 
-    /* Divisão do Casal (rosca estilo referência) */
-    .split-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .split-card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--azul);
-    }
+    /* Divisão do Casal */
     .chart-wrap {
       position: relative;
-      max-width: 240px;
-      height: 195px;
+      max-width: 220px;
+      height: 185px;
       margin: 8px auto 14px;
       display: flex;
       align-items: center;
@@ -424,72 +585,109 @@
     .pct-lista {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--borda);
+      border-top: 0.5px solid var(--separator);
+      margin-top: 6px;
     }
     .pct-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      padding: 11px 0 2px;
+      font-size: 15px;
+    }
+    .pct-item + .pct-item {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--separator);
     }
     .pct-nome {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 500;
+      gap: 9px;
+      font-weight: 400;
       color: var(--texto);
     }
-    .pct-valor { font-weight: 700; color: var(--texto); }
+    .pct-valor {
+      font-weight: 600;
+      color: var(--texto);
+      font-variant-numeric: tabular-nums;
+    }
 
-    .filter-tabs { display: inline-flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+    /* Segmented Filter do Histórico */
+    .filter-tabs {
+      display: inline-flex;
+      gap: 2px;
+      background: var(--fill);
+      padding: 2px;
+      border-radius: 9px;
+    }
     .filter-btn {
       border: 0;
       background: transparent;
-      color: #475569;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 13px;
+      color: var(--texto);
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 12px;
       cursor: pointer;
     }
     .filter-btn.active {
       background: #fff;
       color: var(--azul);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
     }
 
+    /* Badges estilo iOS Tag */
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
     }
-    .badge-pietro { background: rgba(0, 42, 94, 0.12); color: var(--azul); }
-    .badge-ana { background: rgba(236, 112, 0, 0.15); color: var(--laranja-hover); }
+    .badge-pietro { background: rgba(0, 42, 94, 0.1); color: var(--azul); }
+    .badge-ana { background: var(--laranja-light); color: var(--laranja); }
 
-    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14px; min-width: 400px; }
-    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--borda); }
-    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    /* Tabela compacta para iPhone */
+    .table-wrap { width: 100%; overflow-x: hidden; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+      font-size: 13px;
+      table-layout: fixed;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 3px;
+      border-bottom: 0.5px solid var(--separator);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      color: var(--label-sec);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
     tbody tr.aporte-row {
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       transition: background 0.12s ease;
     }
-    tbody tr.aporte-row:hover { background: #fff7ed; }
-    tbody tr.aporte-row.confirm-armed { background: #fee2e2; }
+    tbody tr.aporte-row:active { background: var(--fill); }
+    tbody tr.aporte-row.confirm-armed { background: rgba(255, 59, 48, 0.12); }
 
     .hidden { display: none !important; }
-    .err { color: #b91c1c; font-size: 13px; margin-top: 8px; word-break: break-word; }
-    @media (max-width: 680px) {
-      .header-inner { flex-wrap: wrap; }
-      .header-tabs { order: 3; width: 100%; justify-content: center; }
-      .header-tabs .tab-btn { flex: 1; text-align: center; }
-      .brand-title { font-size: 14px; }
+    .err { color: #ff3b30; font-size: 13px; margin-top: 10px; }
+
+    @media (max-width: 600px) {
+      .header-inner { flex-wrap: nowrap; }
     }
   </style>
 </head>
@@ -498,23 +696,21 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="5" width="18" height="14" rx="3"></rect>
             <path d="M16 12h5"></path>
             <circle cx="16" cy="12" r="1.2" fill="#fff"></circle>
           </svg>
         </div>
-        <div class="brand-title">
-          <span>Cofre do Casal</span>
-          <span class="brand-sep">·</span>
-          <span class="brand-itau">Itaú</span>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span>Cofre do Casal</span>
+            <span class="brand-sep">·</span>
+            <span class="brand-itau">Itaú</span>
+          </div>
+          <div class="brand-subtitle">planejamento para nosso futuro</div>
         </div>
       </div>
-
-      <nav id="header-tabs" class="header-tabs hidden" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="saldo">Saldo</button>
-        <button type="button" class="tab-btn" data-tab="dados">Dados</button>
-      </nav>
 
       <div class="header-actions">
         <span class="dot-pulse" title="Online"></span>
@@ -525,7 +721,7 @@
 
   <section id="auth-view" class="auth-box">
     <h2>Entrar no Cofre</h2>
-    <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">Faça login para acessar.</p>
+    <p style="margin:0 0 20px;color:var(--label-sec);font-size:15px;">Faça login para acessar.</p>
     <form id="form-login">
       <div class="field">
         <label for="email">E-mail</label>
@@ -535,20 +731,21 @@
         <label for="password">Senha</label>
         <input id="password" type="password" required placeholder="••••••••" autocomplete="current-password" />
       </div>
-      <button class="btn btn-primary" style="width:100%" type="submit">Entrar</button>
+      <button class="btn btn-primary" style="width:100%;margin-top:6px;" type="submit">Entrar</button>
       <div id="auth-error" class="err"></div>
     </form>
   </section>
 
   <div id="app-view" class="hidden">
     <main>
+      <!-- ABA SALDO -->
       <section id="tab-saldo" class="panel active">
         <div class="grid-resumo">
-          <div class="card">
+          <div class="card" style="margin-bottom:0;">
             <div class="acumulado-head">
-              <small style="margin:0;">TOTAL ACUMULADO</small>
+              <span class="card-label">TOTAL ACUMULADO</span>
               <div class="coin-badge" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9"></circle>
                   <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0"></path>
                   <path d="M12 6v12"></path>
@@ -559,48 +756,45 @@
             <div id="k-qtd" class="meta-sub">0 depósitos registrados</div>
           </div>
 
-          <div class="card">
-            <small>POR PESSOA</small>
-            <div class="pessoa-lista">
-              <div class="pessoa-item">
-                <span class="pessoa-nome"><span class="bolinha bolinha-pietro"></span>Pietro</span>
-                <span id="k-p1" class="valor-pietro">R$ 0,00</span>
-              </div>
-              <div class="pessoa-item">
-                <span class="pessoa-nome"><span class="bolinha bolinha-ana"></span>Ana</span>
-                <span id="k-p2" class="valor-ana">R$ 0,00</span>
-              </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="meta-head">
+              <span class="card-label">META 2027</span>
+              <button type="button" id="btn-toggle-meta" class="btn btn-soft">Alterar meta</button>
+            </div>
+            <div class="meta-resumo">
+              <span id="meta-valor-frente" class="meta-valor">R$ 1.800,00</span>
+              <span id="meta-pct" class="meta-pct">0%</span>
+            </div>
+            <div class="meta-bar-bg">
+              <div id="meta-barra" class="meta-bar-fill"></div>
+            </div>
+            <div id="meta-falta" class="meta-sub">Faltam R$ 1.800,00</div>
+            <div id="meta-editor" class="meta-edit hidden">
+              <input id="meta-input" type="number" step="10" min="1" placeholder="Ex.: 1800" />
+              <button type="button" id="btn-salvar-meta" class="btn btn-primary" style="padding:10px 16px;font-size:14px;">Salvar</button>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="meta-head">
-            <span class="meta-titulo">META 2027</span>
-            <button type="button" id="btn-toggle-meta" class="btn btn-soft">Alterar meta</button>
-          </div>
-          <div class="meta-resumo">
-            <span id="meta-valor-frente" class="meta-valor">R$ 1.800,00</span>
-            <span id="meta-pct" class="meta-pct">0%</span>
-          </div>
-          <div class="meta-bar-bg">
-            <div id="meta-barra" class="meta-bar-fill"></div>
-          </div>
-          <div id="meta-falta" class="meta-sub">Faltam R$ 1.800,00</div>
-          <div id="meta-editor" class="meta-edit hidden">
-            <input id="meta-input" type="number" step="10" min="1" placeholder="Ex.: 1800" />
-            <button type="button" id="btn-salvar-meta" class="btn btn-primary" style="padding:8px 14px;">Salvar meta</button>
+          <span class="card-label">POR PESSOA</span>
+          <div class="pessoa-lista">
+            <div class="pessoa-item">
+              <span class="pessoa-nome"><span class="bolinha bolinha-pietro"></span>Pietro</span>
+              <span id="k-p1" class="valor-pietro">R$ 0,00</span>
+            </div>
+            <div class="pessoa-item">
+              <span class="pessoa-nome"><span class="bolinha bolinha-ana"></span>Ana</span>
+              <span id="k-p2" class="valor-ana">R$ 0,00</span>
+            </div>
           </div>
         </div>
 
+        <span class="section-label">Registrar novo depósito</span>
         <div class="card">
-          <div class="card-top">
-            <strong class="titulo-traco" style="font-weight:600;">Registrar novo depósito</strong>
-          </div>
-
           <form id="form-aporte">
-            <div class="field" style="margin-bottom:8px;">
-              <label>QUEM DEPOSITOU</label>
+            <div class="field" style="margin-bottom:6px;">
+              <span class="card-label">QUEM DEPOSITOU</span>
             </div>
             <div class="pessoa-picker" role="group" aria-label="Quem depositou">
               <button type="button" class="pessoa-btn active" data-pessoa="Pietro">
@@ -612,52 +806,59 @@
             </div>
             <input type="hidden" id="pessoa" value="Pietro" />
 
-            <div class="valor-block">
-              <div class="field" style="margin-bottom:8px;">
-                <label for="valor">VALOR (R$)</label>
-              </div>
+            <div class="field">
+              <span class="card-label">VALOR (R$)</span>
               <div class="preset-grid" role="group" aria-label="Valores pré-definidos">
                 <button type="button" class="preset-btn" data-v="60">R$ 60</button>
                 <button type="button" class="preset-btn" data-v="70">R$ 70</button>
                 <button type="button" class="preset-btn" data-v="80">R$ 80</button>
               </div>
-              <input id="valor" type="number" step="0.01" min="0.01" placeholder="R$ 0.00" required />
+              <input id="valor" type="number" step="0.01" min="0.01" placeholder="R$ 0,00" required />
             </div>
 
             <div class="field">
-              <label for="data-aporte">DATA DO DEPÓSITO</label>
+              <span class="card-label">DATA DO DEPÓSITO</span>
               <input id="data-aporte" type="date" required />
             </div>
 
             <div class="field">
-              <label for="obs">OBSERVAÇÃO <span class="obs-hint">(opcional)</span></label>
-              <input id="obs" type="text" placeholder="Ex.: Pix janeiro" />
+              <span class="card-label">MÊS DE REFERÊNCIA</span>
+              <select id="mes-ref" required>
+                <option value="Jan">Janeiro</option>
+                <option value="Fev">Fevereiro</option>
+                <option value="Mar">Março</option>
+                <option value="Abr">Abril</option>
+                <option value="Mai">Maio</option>
+                <option value="Jun">Junho</option>
+                <option value="Jul">Julho</option>
+                <option value="Ago">Agosto</option>
+                <option value="Set">Setembro</option>
+                <option value="Out">Outubro</option>
+                <option value="Nov">Novembro</option>
+                <option value="Dez">Dezembro</option>
+              </select>
             </div>
 
-            <button class="btn btn-primary" style="width:100%;" type="submit">Registrar depósito</button>
+            <button class="btn btn-primary" style="width:100%;margin-top:4px;" type="submit">Registrar depósito</button>
           </form>
         </div>
       </section>
 
+      <!-- ABA DADOS -->
       <section id="tab-dados" class="panel">
         <div class="rend-banner">
           <div class="rend-banner-top">
             <span class="rend-banner-title">Rendimento Est. (Dez/27)</span>
-            <span class="cdi-pill" aria-label="100% CDI">100% CDI</span>
+            <span class="cdi-pill">100% CDI</span>
           </div>
-
           <div id="r-rend" class="rend-mais">+ R$ 0,00</div>
-
           <div class="rend-proj">
             Saldo bruto proj.: <strong id="r-saldo-proj">R$ 0,00</strong>
           </div>
         </div>
 
         <div class="card">
-          <div class="split-card-head">
-            <span class="split-card-title">Divisão do Casal</span>
-            <span style="font-size:12px;color:var(--muted);font-weight:500;">Rosca · %</span>
-          </div>
+          <span class="card-label">DIVISÃO DO CASAL</span>
           <div class="chart-wrap">
             <canvas id="chart-pessoas"></canvas>
           </div>
@@ -676,13 +877,13 @@
         <div class="card">
           <div class="card-top">
             <div>
-              <span style="font-weight:600;color:var(--azul);">Históricos de depósito</span>
-              <div style="font-size:12px;color:var(--muted);">Clique/toque duas vezes em um depósito para excluir</div>
+              <span class="card-label">HISTÓRICO DE DEPÓSITOS</span>
+              <div style="font-size:12px;color:var(--label-sec);margin-top:2px;">Toque duas vezes em um item para excluir</div>
             </div>
             <div class="filter-tabs" role="tablist" aria-label="Filtrar histórico">
               <button type="button" class="filter-btn active" data-filter="Todos">Todos</button>
-              <button type="button" class="filter-btn" data-filter="Pietro">Só Pietro</button>
-              <button type="button" class="filter-btn" data-filter="Ana">Só Ana</button>
+              <button type="button" class="filter-btn" data-filter="Pietro">Pietro</button>
+              <button type="button" class="filter-btn" data-filter="Ana">Ana</button>
             </div>
           </div>
 
@@ -690,10 +891,10 @@
             <table>
               <thead>
                 <tr>
-                  <th>DATA</th>
-                  <th>QUEM</th>
-                  <th>VALOR</th>
-                  <th>OBS.</th>
+                  <th style="width:27%;">Data</th>
+                  <th style="width:24%;">Quem</th>
+                  <th style="width:31%;">Valor</th>
+                  <th style="width:18%;text-align:center;">Mês</th>
                 </tr>
               </thead>
               <tbody id="tbody-aportes"></tbody>
@@ -702,6 +903,29 @@
         </div>
       </section>
     </main>
+
+    <!-- Bottom Tab Bar estilo iPhone / WhatsApp -->
+    <nav id="header-tabs" class="bottom-tabbar hidden" role="tablist" aria-label="Navegação principal">
+      <div class="bottom-tabbar-inner">
+        <button type="button" class="tab-btn active" data-tab="saldo" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="5.5" width="19" height="13" rx="3"></rect>
+            <path d="M16 12h5.5"></path>
+            <circle cx="16.2" cy="12" r="1.1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span>Saldo</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="dados" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V9"></path>
+            <path d="M10 19V5"></path>
+            <path d="M16 19v-7"></path>
+            <path d="M21 19H3"></path>
+          </svg>
+          <span>Dados</span>
+        </button>
+      </div>
+    </nav>
   </div>
 
   <script type="module">
@@ -723,6 +947,7 @@
 
     const END_OF_2027 = new Date("2027-12-31T23:59:59");
     const CDI_ANNUAL_RATE = 0.1365;
+    const MESES_CURTOS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -740,6 +965,7 @@
     const formAporte = $("form-aporte");
     const tbodyAportes = $("tbody-aportes");
     const dataInput = $("data-aporte");
+    const mesRefInput = $("mes-ref");
 
     const fmt = (n) => Number(n || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     const escapeHTML = (str) => String(str || "")
@@ -748,6 +974,7 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+
     const hojeISO = () => {
       const d = new Date();
       const off = d.getTimezoneOffset();
@@ -758,8 +985,22 @@
       const [y, m, d] = iso.split("-");
       return y && m && d ? `${d}/${m}/${y}` : iso;
     };
+    const normalizarMesCurto = (valor, isoFallback) => {
+      if (valor) {
+        const limpo = String(valor).trim();
+        const found = MESES_CURTOS.find(m => m.toLowerCase() === limpo.slice(0, 3).toLowerCase());
+        if (found) return found;
+        return limpo.slice(0, 3).replace(/^./, c => c.toUpperCase());
+      }
+      if (isoFallback && isoFallback.includes("-")) {
+        const mIdx = parseInt(isoFallback.split("-")[1], 10) - 1;
+        if (mIdx >= 0 && mIdx < 12) return MESES_CURTOS[mIdx];
+      }
+      return MESES_CURTOS[new Date().getMonth()];
+    };
 
     dataInput.value = hojeISO();
+    mesRefInput.value = MESES_CURTOS[new Date().getMonth()];
 
     let aportes = [];
     let metaValor = 1800;
@@ -808,7 +1049,6 @@
       animFrames.set(el.id, requestAnimationFrame(step));
     }
 
-    // Cálculo de rendimento por aporte até 31/12/2027 (baseado na referência)
     function calcularRendimentoEstimado(listaAportes, totalFallback) {
       if (!listaAportes.length) return 0;
       let totalYield = 0;
@@ -838,7 +1078,9 @@
         abaAtiva = btn.dataset.tab;
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         $("tab-" + abaAtiva).classList.add("active");
         render(true);
       });
@@ -943,14 +1185,15 @@
         await addDoc(colRef, {
           pessoa: $("pessoa").value,
           valor: v,
-          obs: $("obs").value.trim(),
+          mesRef: mesRefInput.value,
+          obs: mesRefInput.value,
           dataISO: iso,
           data: isoParaBR(iso),
           criadoEm: serverTimestamp()
         });
         $("valor").value = "";
-        $("obs").value = "";
         dataInput.value = hojeISO();
+        mesRefInput.value = MESES_CURTOS[new Date().getMonth()];
         document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
       } catch (err) {
         alert(`Não foi possível salvar: ${err.code || err.message}`);
@@ -1003,16 +1246,16 @@
         const badgeClass = a.pessoa === "Ana" ? "badge-ana" : "badge-pietro";
         const dataTexto = escapeHTML(a.dataISO ? isoParaBR(a.dataISO) : (a.data || ""));
         const pessoaTexto = escapeHTML(a.pessoa || "-");
-        const obsTexto = a.obs ? escapeHTML(a.obs) : "-";
+        const mesTexto = escapeHTML(normalizarMesCurto(a.mesRef || a.obs, a.dataISO));
         return `
           <tr class="aporte-row" data-id="${escapeHTML(a.id)}">
             <td>${dataTexto}</td>
             <td><span class="badge ${badgeClass}">${pessoaTexto}</span></td>
             <td><strong>${fmt(Number(a.valor || 0))}</strong></td>
-            <td>${obsTexto}</td>
+            <td style="text-align:center;font-weight:600;color:var(--azul);">${mesTexto}</td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="4" style="color:var(--muted);">Nenhum depósito nesse filtro.</td></tr>`;
+      }).join("") || `<tr><td colspan="4" style="color:var(--label-sec);text-align:center;">Nenhum depósito nesse filtro.</td></tr>`;
 
       tbodyAportes.querySelectorAll("tr.aporte-row").forEach(tr => {
         tr.addEventListener("click", () => excluirPorDuploClique(tr.dataset.id, tr));
@@ -1066,7 +1309,7 @@
             labels: hasData ? ["Pietro", "Ana"] : ["Sem dados"],
             datasets: [{
               data: hasData ? [p1, p2] : [1],
-              backgroundColor: hasData ? ["#002a5e", "#ec7000"] : ["#e2e8f0"],
+              backgroundColor: hasData ? ["#002a5e", "#ec7000"] : ["#e5e5ea"],
               borderWidth: 0,
               hoverOffset: 4
             }]
@@ -1074,7 +1317,7 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: "68%",
+            cutout: "70%",
             animation: { duration: animar ? 750 : 0 },
             plugins: {
               legend: { display: false },
