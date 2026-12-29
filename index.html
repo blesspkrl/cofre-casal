@@ -42,11 +42,11 @@
 
     /* Navigation Bar estilo iOS (translúcida / frosted glass) */
     header {
-      background: rgba(242, 242, 247, 0.82);
+      background: rgba(242, 242, 247, 0.86);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 0.5px solid var(--separator);
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      padding: calc(18px + env(safe-area-inset-top)) 18px 18px;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -57,23 +57,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       min-width: 0;
     }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       background: linear-gradient(145deg, #ff8a1f, var(--laranja));
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 8px rgba(236, 112, 0, 0.25);
+      box-shadow: 0 4px 12px rgba(236, 112, 0, 0.30);
       flex-shrink: 0;
     }
     .brand-text {
@@ -81,30 +81,31 @@
       flex-direction: column;
       justify-content: center;
       min-width: 0;
-      line-height: 1.15;
+      line-height: 1.18;
     }
     .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.022em;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--texto);
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
     }
     .brand-subtitle {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--label-sec);
       letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 2px;
+      margin-top: 3px;
     }
     .brand-sep { color: var(--label-sec); font-weight: 400; }
-    .brand-itau { color: var(--laranja); font-weight: 700; }
+    .brand-itau { color: var(--laranja); font-weight: 800; }
+    .brand-dot { color: var(--label-sec); font-weight: 800; }
 
     /* Bottom Tab Bar flutuante em pílula com efeito vidro (Liquid Glass / iOS) */
     .bottom-tabbar {
@@ -214,8 +215,9 @@
       color: var(--azul);
       padding: 6px 8px;
       font-size: 15px;
-      font-weight: 500;
+      font-weight: 600;
       border-radius: 8px;
+      white-space: nowrap;
     }
     .btn-soft {
       background: var(--laranja-light);
@@ -687,7 +689,11 @@
     .err { color: #ff3b30; font-size: 13px; margin-top: 10px; }
 
     @media (max-width: 600px) {
-      .header-inner { flex-wrap: nowrap; }
+      .header-inner { flex-wrap: nowrap; gap: 10px; }
+      .brand { gap: 11px; }
+      .brand-icon { width: 42px; height: 42px; border-radius: 12px; }
+      .brand-title { font-size: 19px; }
+      .brand-subtitle { font-size: 12px; }
     }
   </style>
 </head>
@@ -696,7 +702,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="5" width="18" height="14" rx="3"></rect>
             <path d="M16 12h5"></path>
             <circle cx="16" cy="12" r="1.2" fill="#fff"></circle>
@@ -705,10 +711,9 @@
         <div class="brand-text">
           <div class="brand-title">
             <span>Cofre do Casal</span>
-            <span class="brand-sep">·</span>
-            <span class="brand-itau">Itaú</span>
+            <span class="brand-itau">• Itaú</span>
           </div>
-          <div class="brand-subtitle">planejamento para nosso futuro</div>
+          <div class="brand-subtitle">Planejamento para nosso futuro</div>
         </div>
       </div>
 
@@ -930,7 +935,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, collection, addDoc, deleteDoc, doc, setDoc,
       onSnapshot, query, orderBy, serverTimestamp
@@ -951,6 +956,10 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    // Não mantém o login salvo: ao fechar ou recarregar o app, pede e-mail e senha novamente
+    setPersistence(auth, inMemoryPersistence).catch((err) => {
+      console.error("Erro ao definir persistência:", err);
+    });
     const db = getFirestore(app);
     const colRef = collection(db, "cofre_2027");
     const metaDocRef = doc(db, "cofre_config", "meta_2027");
@@ -1138,6 +1147,7 @@
       e.preventDefault();
       authError.textContent = "Entrando...";
       try {
+        await setPersistence(auth, inMemoryPersistence);
         await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
         authError.textContent = "";
       } catch (err) {
